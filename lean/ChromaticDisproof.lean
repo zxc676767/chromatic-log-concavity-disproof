@@ -16,6 +16,10 @@ import ChromaticDisproof.HalfPlaneAlgebra
 #print axioms ChromaticDisproof.disproof_k4_theta7_4
 #print axioms ChromaticDisproof.disproof_k5_theta8_3_integer_x_neg1
 #print axioms ChromaticDisproof.asymptotic_g3_second_deriv_pos_at_2
+#print axioms ChromaticDisproof.theta53_routh_hurwitz_stable
+#print axioms ChromaticDisproof.theta44_routh_hurwitz_stable
+#print axioms ChromaticDisproof.theta53_schur_cohn_radius_lt_3
+#print axioms ChromaticDisproof.theta53_exp_trace_neg_at_3
 #print axioms ChromaticDisproof.CRing.mul_bTilde_eq
 #print axioms ChromaticDisproof.CRing.mul_aTilde_eq
 #print axioms ChromaticDisproof.OrdField.complex_dist_sq_diff
