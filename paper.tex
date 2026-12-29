@@ -318,19 +318,19 @@ Because this is a finite sum of $n$ terms and $\lim_{k\to\infty}(1+z/k)^{-k}=e^{
 \end{align*}
 The zeros of $Q_G(t)/t$ are precisely $\{-r_j : r_j\neq 0\}$, so $\RePart(r_j)>0$ for all $13$ nonzero chromatic roots of $G$ if and only if $Q_G(t)/t$ is Hurwitz-stable (all zeros in $\{\RePart(t)<0\}$). By the classical Routh--Hurwitz criterion (applied in exact fraction-free integer form via Bareiss-style division-free pivots to avoid denominators), positivity of the $14$ leading pivots certifies strict Hurwitz stability of $Q_{\Theta_{5,3}}(t)/t$ and likewise of $Q_{\Theta_{4,4}}(t)/t$ (both verified with zero axioms in Lean~4.16.0, Section~\ref{sec:lean}). Hence all $13$ nonzero chromatic roots of $\Theta_{5,3}$ and $\Theta_{4,4}$ satisfy $\RePart(r_j)>0$.
 
-Next, for $P_0(z):=Q_{\Theta_{5,3}}(z)/z = \sum_{j=0}^{13} a_j z^j$, all roots of $P_0$ satisfy $|r_j|<3$ if and only if the rescaled polynomial $H(w):=P_0(3w)$ has all roots strictly inside the open unit disk $\{|w|<1\}$. Applying the exact Schur--Cohn reduction $H_{k-1}(w) := (\overline{h_0} H_k(w) - h_k H_k^*(w))/w$ (where $H_k^*(w)=w^k H_k(1/w)$) over $\Z$ and checking $|H_k(0)| > |H_k^*(0)|$ at all $13$ steps certifies $|r_j|<3$ for every chromatic root of $\Theta_{5,3}$ (zero-axiom kernel proof in Section~\ref{sec:lean}).
+Next, for $P_0(z):=Q_{\Theta_{5,3}}(z)/z = \sum_{j=0}^{13} a_j z^j$, all roots of $P_0$ satisfy $|r_j|<3$ if and only if the rescaled polynomial $H(w):=P_0(3w)=\sum_{j=0}^{13} h_j w^j$ has all $13$ roots strictly inside the open unit disk $\{|w|<1\}$. Applying the exact Schur--Cohn reduction $H_{k-1}(w) := (h_k H_k(w) - h_0 H_k^*(w))/w$ (where $H_k^*(w)=w^k H_k(1/w)$) over $\Z$ and verifying $|h_k| > |h_0|$ at all $13$ steps (by Rouch\'e's theorem on $|w|=1$, each step reduces the number of zeros inside $\{|w|<1\}$ by $1$) certifies $|r_j|<3$ for every chromatic root of $\Theta_{5,3}$ (zero-axiom kernel proof in Section~\ref{sec:lean}).
 
-Finally, because $P(\Theta_{5,3},z) = z \sum_{j=0}^{13} (-1)^{13-j} a_j z^j$ has integer coefficients, the Newton power sums $p_m := \sum_{j=1}^{14} r_j^m$ ($m\ge 0$, with $p_0=14$) are exact integers computed via Newton's identities $p_m = -\sum_{i=1}^{\min(m,13)} (-1)^i a_{13-i} p_{m-i}$ (for $m>13$) and $p_m = -m(-1)^m a_{13-m} - \sum_{i=1}^{m-1}(-1)^i a_{13-i} p_{m-i}$ (for $1\le m\le 13$). Expanding $\mathcal{E}_{\Theta_{5,3}}(3) = \sum_{m=0}^{\infty}\frac{(-3)^m}{m!}p_m$ up to $M=34$ gives
+Finally, because $P(\Theta_{5,3},z) = z \sum_{j=0}^{13} (-1)^{13-j} a_j z^j$ has integer coefficients, the Newton power sums $p_m := \sum_{j=1}^{13} r_j^m$ of the $13$ nonzero chromatic roots ($p_0=13$) are exact integers computed via Newton's identities $p_m = -\sum_{i=1}^{13} (-1)^i a_{13-i} p_{m-i}$ (for $m>13$) and $p_m = -m(-1)^m a_{13-m} - \sum_{i=1}^{m-1}(-1)^i a_{13-i} p_{m-i}$ (for $1\le m\le 13$). Including the root $r_{14}=0$ (which contributes $e^0=1$) and expanding $\mathcal{E}_{\Theta_{5,3}}(3) = 1 + \sum_{m=0}^{\infty}\frac{(-3)^m}{m!}p_m$ up to $M=34$ gives
 \[
-\mathcal{E}_{\Theta_{5,3}}(3) = \sum_{m=0}^{34} \frac{(-3)^m}{m!} p_m + R_{34},
+\mathcal{E}_{\Theta_{5,3}}(3) = 1 + \sum_{m=0}^{34} \frac{(-3)^m}{m!} p_m + R_{34},
 \]
-where $|r_j|<3$ implies $|p_m|\le 14\cdot 3^m$, so the tail satisfies
+where $|r_j|<3$ implies $|p_m|\le 13\cdot 3^m$, so the tail satisfies
 \[
-|R_{34}| \;\le\; \sum_{m=35}^{\infty} \frac{14\cdot 9^m}{m!}
-\;\le\; \frac{14\cdot 9^{35}}{35!} \cdot \frac{1}{1 - 9/36}
+|R_{34}| \;\le\; \sum_{m=35}^{\infty} \frac{13\cdot 9^m}{m!}
+\;\le\; \frac{13\cdot 9^{35}}{35!} \cdot \frac{36}{36-9}
 \;<\; \frac{1}{1000}.
 \]
-Exact integer arithmetic in Lean~4.16.0 certifies $\sum_{m=0}^{34}\frac{(-3)^m}{m!}p_m + \frac{1}{1000} < -\frac{1}{10}$, proving $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$. By part (a), $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for every sufficiently large $k$.
+Exact cleared-denominator integer arithmetic in Lean~4.16.0 certifies $1 + \sum_{m=0}^{34}\frac{(-3)^m}{m!}p_m + |R_{34}| < -\frac{1}{10}$, proving $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$. By part (a), $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for every sufficiently large $k$.
 
 (c) Since $\Delta(\Theta_{5,3})=3$, the ray $x=-k/3$ equals $x=-\frac{1}{9}\Delta(\Theta_{5,3})k$. Because $f_{\Theta_{5,3}}^{(k)}(-\frac{1}{9}\Delta k)>0$ for all sufficiently large $k$, any universal constant $c_{\mathrm{opt}}$ in Ning--Yang's threshold $x\le -c_{\mathrm{opt}}\Delta k$ must satisfy $c_{\mathrm{opt}} > \frac{1}{9}$.
 \end{proof}
