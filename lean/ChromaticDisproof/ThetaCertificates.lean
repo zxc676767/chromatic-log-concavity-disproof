@@ -330,4 +330,216 @@ theorem theta53_exp_trace_neg_at_3 :
     expTraceNegAt3Cert (thetaReducedAsc 5 3).reverse 34 = true := by
   decide
 
+-- =========================================================================
+-- Theorem 1.5: Bridge-Chain Amplification (Petersen-e, Θ_{3,3}, and Outerplanar C_s)
+-- =========================================================================
+
+/-- Exact deletion-contraction chromatic polynomial evaluator on small graphs with leaf peeling.
+    Returns ascending coefficients of `P(G, x)`. -/
+def degOf (edges : List (Nat × Nat)) (v : Nat) : Nat :=
+  edges.foldl (fun acc e => if e.1 == v || e.2 == v then acc + 1 else acc) 0
+
+def findLeaf (n : Nat) (edges : List (Nat × Nat)) : Option Nat :=
+  let rec go (rem v : Nat) : Option Nat :=
+    match rem with
+    | 0 => none
+    | rem' + 1 =>
+      if degOf edges v == 1 then some v
+      else go rem' (v + 1)
+  go n 0
+
+def removeVertex (v : Nat) (edges : List (Nat × Nat)) : List (Nat × Nat) :=
+  edges.filterMap (fun e =>
+    if e.1 == v || e.2 == v then none
+    else
+      let a := if e.1 > v then e.1 - 1 else e.1
+      let b := if e.2 > v then e.2 - 1 else e.2
+      some (if a ≤ b then (a, b) else (b, a)))
+
+def contractEdge (u v : Nat) (edges : List (Nat × Nat)) : List (Nat × Nat) :=
+  let raw := edges.filterMap (fun e =>
+    let a0 := if e.1 == v then u else e.1
+    let b0 := if e.2 == v then u else e.2
+    if a0 == b0 then none
+    else
+      let a := if a0 > v then a0 - 1 else a0
+      let b := if b0 > v then b0 - 1 else b0
+      some (if a ≤ b then (a, b) else (b, a)))
+  raw.foldl (fun acc e => if acc.any (fun x => x == e) then acc else acc ++ [e]) []
+
+def polySub (a b : List Int) : List Int :=
+  polyAdd a (polyScale (-1) b)
+
+def polyMulXm1 (a : List Int) : List Int :=
+  polyAdd (polyScale (-1) a) (0 :: a)
+
+def chromPolyDC : Nat → Nat → List (Nat × Nat) → List Int
+  | 0, n, _ => List.replicate n 0 ++ [1]
+  | fuel + 1, n, edges =>
+    match edges with
+    | [] => List.replicate n 0 ++ [1]
+    | _ =>
+      match findLeaf n edges with
+      | some v => polyMulXm1 (chromPolyDC fuel (n - 1) (removeVertex v edges))
+      | none =>
+        match edges with
+        | [] => List.replicate n 0 ++ [1]
+        | (u, v) :: rest =>
+          let pDel := chromPolyDC fuel n rest
+          let pCon := chromPolyDC fuel (n - 1) (contractEdge u v rest)
+          polySub pDel pCon
+
+/-- Explicit 14-edge adjacency list of the Petersen graph minus one edge (`P_{10} - e`):
+    vertices `0..9`, maximum degree `Δ = 3`, vertices `4` and `9` have degree `2`. -/
+def petersenMinusEdge : List (Nat × Nat) :=
+  [(0,1),(1,2),(2,3),(3,4),(4,0),
+   (5,7),(7,9),(9,6),(6,8),(8,5),
+   (0,5),(1,6),(2,7),(3,8)]
+
+def petersenMinusEdgeReducedAsc : List Int :=
+  [328, 1316, 2382, 2603, 1916, 993, 364, 91, 14, 1]
+
+/-- **Theorem 1.5(b) (Exact Deletion-Contraction Verification of `P(P_{10} - e, x)`)**:
+    Certifies directly from the 14 edges of `P_{10} - e` that `Δ(P_{10} - e) = 3`,
+    vertices `4` and `9` have degree `2` (so bridge-chaining preserves `Δ = 3`), and
+    its exact chromatic polynomial is `x * (x^9 - 14 x^8 + ... - 328)`. -/
+theorem petersen_minus_edge_chrom_poly_exact :
+    petersenMinusEdge.length = 14 ∧
+    (List.range 10).all (fun v => degOf petersenMinusEdge v ≤ 3) = true ∧
+    degOf petersenMinusEdge 4 = 2 ∧ degOf petersenMinusEdge 9 = 2 ∧
+    chromPolyDC 30 10 petersenMinusEdge =
+      [0, -328, 1316, -2382, 2603, -1916, 993, -364, 91, -14, 1] := by
+  decide
+
+/-- **Theorem 1.5(b) (Exact Hurwitz Stability and Root Radius `< 3` of `P_{10} - e`)**:
+    All 9 nonzero chromatic roots of `P_{10} - e` lie strictly in `{Re(r) > 0}` and `{|r| < 3}`. -/
+theorem petersen_minus_edge_hurwitz_and_radius_lt_3 :
+    routhHurwitzAllPos petersenMinusEdgeReducedAsc.reverse = true ∧
+    schurCohnRadiusLt petersenMinusEdgeReducedAsc 3 = true := by
+  decide
+
+/-- Exact common-denominator certificate that the *reduced* chromatic exponential trace
+    `Ẽ_G(num/den) = e^{-num/den} + ∑_{r_j ≠ 0} e^{-(num/den) r_j} < -1 / marginDen < 0`,
+    given `|r_j| < R` (so `|(num/den)*r_j| < R*num/den`) and truncation order `M` with
+    `M + 1 > R * num / den` (geometric tail ratio `q = (R*num) / (den*(M+2)) < 1`).
+    Note `e^{-τ} + ∑_{j=1}^d e^{-τ r_j} = ∑_{m=0}^∞ (-τ)^m (1 + p_m) / m!`. -/
+def reducedExpTraceNegCert (desc : List Int) (num den R M marginDen : Nat) : Bool :=
+  let d := desc.length - 1
+  let psums := newtonPowerSums desc M
+  let factM : Int := Int.ofNat (natFact M)
+  let denPowM : Int := intPow (Int.ofNat den) M
+  let commonDen : Int := factM * denPowM
+  -- Scale each term `(-num/den)^m * (1 + p_m) / m!` by `M! * den^M`:
+  -- `(-num)^m * den^{M-m} * (1 + p_m) * (M! / m!)`
+  let rec sumTerms (rem m : Nat) (pNum curF acc : Int) : Int :=
+    match rem with
+    | 0 => acc
+    | rem' + 1 =>
+      let denRem := intPow (Int.ofNat den) (M - m)
+      let term := pNum * denRem * (1 + psums.getD m 0) * (factM / curF)
+      let nextM := m + 1
+      sumTerms rem' nextM (pNum * (-(Int.ofNat num))) (curF * Int.ofNat nextM) (acc + term)
+  let scaledSum := sumTerms (M + 1) 0 1 1 0
+  -- Rigorous tail bound: for `m ≥ M+1`, `|1 + p_m| ≤ 1 + d * R^m ≤ (d + 1) * R^m`,
+  -- so `|tail| ≤ (d + 1) * (R*num/den)^{M+1} / (M+1)! * 1 / (1 - R*num/(den*(M+2)))`.
+  -- Multiplied by `commonDen = M! * den^M`:
+  -- `scaledTail ≤ (d+1) * (R*num)^{M+1} * (M+2) / ((M+1) * (den*(M+2) - R*num))` (provided `den*(M+2) > R*num`).
+  let denomGap : Int := Int.ofNat (den * (M + 2)) - Int.ofNat (R * num)
+  if denomGap ≤ 0 then false
+  else
+    let rNumPow := intPow (Int.ofNat (R * num)) (M + 1)
+    let tailNum := Int.ofNat (d + 1) * rNumPow * Int.ofNat (M + 2)
+    let tailDen := Int.ofNat (M + 1) * denomGap
+    let scaledTail := tailNum / tailDen + 1
+    Int.ofNat marginDen * (scaledSum + scaledTail) < -commonDen
+
+/-- **Theorem 1.5(b) (Unconditional Sharp Lower Bound `c_opt > 20/87 ≈ 0.22988` via `P_{10} - e`)**:
+    Certifies `Ẽ_{P_{10} - e}(29/20) < -1/200 < 0` (at `M = 24`, `R = 3`), proving that
+    bridge-chains of `P_{10} - e` (subcubic `Δ = 3`, girth 5, Hurwitz-stable) violate
+    Dong et al.'s conjecture along `x = -(20/87) Δ k` for every sufficiently large `k`! -/
+theorem petersen_minus_edge_reduced_trace_neg_29_20 :
+    reducedExpTraceNegCert petersenMinusEdgeReducedAsc.reverse 29 20 3 24 200 = true := by
+  decide
+
+/-- **Theorem 1.5(b) (Planar Series-Parallel Sharp Lower Bound `c_opt^{planar} > 2/11 ≈ 0.18181` via `Θ_{3,3}`)**:
+    Certifies on the 8-vertex planar, subcubic (`Δ = 3`), series-parallel graph `Θ_{3,3}` that
+    all 7 nonzero roots lie in `{Re(r) > 0} ∩ {|r| < 3}` and `Ẽ_{Θ_{3,3}}(11/6) < -1/250 < 0`. -/
+theorem theta33_planar_bridge_chain_cert :
+    routhHurwitzAllPos (thetaReducedAsc 3 3).reverse = true ∧
+    schurCohnRadiusLt (thetaReducedAsc 3 3) 3 = true ∧
+    reducedExpTraceNegCert (thetaReducedAsc 3 3).reverse 11 6 3 26 250 = true := by
+  decide
+
+/-- **Theorem 1.5(a) (3-Line Elementary `k = 2` Outerplanar Bridge-Chain Disproof for ALL `s ≥ 10`)**:
+    For every cycle `C_s` with `s ≥ 10`, the reduced second log-derivative at `t = 0` satisfies
+    `2 * C(s, 3) * (s - 1) - C(s, 2)^2 - (s - 1)^2 > 0` (equivalently `s^2 - 8s - 12 > 0`),
+    proving that outerplanar, bipartite, subcubic (`Δ = 3`) bridge-chains of `C_s`
+    violate `k = 2` log-concavity despite having all roots strictly inside `{Re(r) > 0}`! -/
+theorem cycle_bridge_chain_k2_all_s_ge_10 (s : Nat) (hs : 10 ≤ s) :
+    let q0 : Nat := s - 1
+    let q1 : Nat := s * (s - 1) / 2
+    let q2 : Nat := s * (s - 1) * (s - 2) / 6
+    q1 * q1 + q0 * q0 < 2 * q2 * q0 := by
+  obtain ⟨k, rfl⟩ : ∃ k, s = k + 10 := ⟨s - 10, by omega⟩
+  dsimp only
+  have h1 : 2 * ((k + 10) * (k + 9) / 2) = (k + 10) * (k + 9) := by
+    have hd : 2 ∣ (k + 10) * (k + 9) := by
+      have hm : (k + 10) * (k + 9) % 2 = 0 := by
+        have h : k % 2 = 0 ∨ k % 2 = 1 := by omega
+        rcases h with h0 | h1
+        · have : (k + 10) % 2 = 0 := by omega
+          rw [Nat.mul_mod, this]; simp
+        · have : (k + 9) % 2 = 0 := by omega
+          rw [Nat.mul_mod, this]; simp
+      exact Nat.dvd_of_mod_eq_zero hm
+    exact Nat.mul_div_cancel' hd
+  have h2 : 6 * ((k + 10) * (k + 9) * (k + 8) / 6) = (k + 10) * (k + 9) * (k + 8) := by
+    have hd : 6 ∣ (k + 10) * (k + 9) * (k + 8) := by
+      have hm : (k + 10) * (k + 9) * (k + 8) % 6 = 0 := by
+        have h : k % 6 = 0 ∨ k % 6 = 1 ∨ k % 6 = 2 ∨ k % 6 = 3 ∨ k % 6 = 4 ∨ k % 6 = 5 := by omega
+        rcases h with h0 | h0 | h0 | h0 | h0 | h0 <;>
+          simp [Nat.mul_mod, Nat.add_mod, h0]
+      exact Nat.dvd_of_mod_eq_zero hm
+    exact Nat.mul_div_cancel' hd
+  have hcore : 3 * ((k + 10) * (k + 10)) + 12 < 4 * ((k + 10) * (k + 8)) := by
+    simp only [Nat.mul_add, Nat.add_mul]; omega
+  have hpos : 0 < (k + 9) * (k + 9) := Nat.mul_pos (by omega) (by omega)
+  have hmul := Nat.mul_lt_mul_of_pos_right hcore hpos
+  have hA : (3 * ((k + 10) * (k + 10)) + 12) * ((k + 9) * (k + 9)) =
+      3 * (((k + 10) * (k + 9)) * ((k + 10) * (k + 9))) + 12 * ((k + 9) * (k + 9)) := by
+    rw [Nat.add_mul, Nat.mul_assoc]
+    congr 1; congr 1
+    rw [Nat.mul_assoc, ← Nat.mul_assoc (k + 10) (k + 9) (k + 9),
+        Nat.mul_comm (k + 10) (k + 9), Nat.mul_assoc (k + 9), ← Nat.mul_assoc,
+        Nat.mul_comm (k + 9) (k + 10)]
+  have hB : 4 * ((k + 10) * (k + 8)) * ((k + 9) * (k + 9)) =
+      4 * (((k + 10) * (k + 9) * (k + 8)) * (k + 9)) := by
+    rw [Nat.mul_assoc 4]
+    congr 1
+    rw [Nat.mul_assoc (k + 10) (k + 8), ← Nat.mul_assoc (k + 8) (k + 9),
+        Nat.mul_comm (k + 8) (k + 9), Nat.mul_assoc (k + 9), ← Nat.mul_assoc (k + 10) (k + 9),
+        Nat.mul_assoc ((k + 10) * (k + 9))]
+  rw [hA, hB] at hmul
+  have hs1 : k + 10 - 1 = k + 9 := by omega
+  have hs2 : k + 10 - 2 = k + 8 := by omega
+  rw [hs1, hs2]
+  let q1 := (k + 10) * (k + 9) / 2
+  let q2 := (k + 10) * (k + 9) * (k + 8) / 6
+  have hq1 : ((k + 10) * (k + 9)) * ((k + 10) * (k + 9)) = 4 * (q1 * q1) := by
+    change ((k + 10) * (k + 9)) * ((k + 10) * (k + 9)) = 4 * (q1 * q1)
+    rw [← h1]
+    rw [Nat.mul_assoc 2 q1 (2 * q1), ← Nat.mul_assoc q1 2 q1, Nat.mul_comm q1 2,
+        Nat.mul_assoc 2 q1 q1, ← Nat.mul_assoc 2 2 (q1 * q1)]
+  have hq2 : ((k + 10) * (k + 9) * (k + 8)) * (k + 9) = 6 * (q2 * (k + 9)) := by
+    change ((k + 10) * (k + 9) * (k + 8)) * (k + 9) = 6 * (q2 * (k + 9))
+    rw [← h2, Nat.mul_assoc]
+  rw [hq1, hq2] at hmul
+  have h12 : 12 * (q1 * q1 + (k + 9) * (k + 9)) < 12 * (2 * q2 * (k + 9)) := by
+    have hr : 12 * (2 * q2 * (k + 9)) = 4 * (6 * (q2 * (k + 9))) := by
+      rw [Nat.mul_assoc 2 q2 (k + 9), ← Nat.mul_assoc 12 2 (q2 * (k + 9)),
+          ← Nat.mul_assoc 4 6 (q2 * (k + 9))]
+    omega
+  change q1 * q1 + (k + 9) * (k + 9) < 2 * q2 * (k + 9)
+  omega
+
 end ChromaticDisproof

@@ -20,6 +20,11 @@ import ChromaticDisproof.HalfPlaneAlgebra
 #print axioms ChromaticDisproof.theta44_routh_hurwitz_stable
 #print axioms ChromaticDisproof.theta53_schur_cohn_radius_lt_3
 #print axioms ChromaticDisproof.theta53_exp_trace_neg_at_3
+#print axioms ChromaticDisproof.petersen_minus_edge_chrom_poly_exact
+#print axioms ChromaticDisproof.petersen_minus_edge_hurwitz_and_radius_lt_3
+#print axioms ChromaticDisproof.petersen_minus_edge_reduced_trace_neg_29_20
+#print axioms ChromaticDisproof.theta33_planar_bridge_chain_cert
+#print axioms ChromaticDisproof.cycle_bridge_chain_k2_all_s_ge_10
 #print axioms ChromaticDisproof.CRing.mul_bTilde_eq
 #print axioms ChromaticDisproof.CRing.mul_aTilde_eq
 #print axioms ChromaticDisproof.OrdField.complex_dist_sq_diff

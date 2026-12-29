@@ -20,6 +20,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -30,8 +31,8 @@
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
 
-\title[Chromatic Log-Derivative Disproof and Exponential Trace]{%
-Disproof of the Chromatic Log-Derivative Conjecture of Dong--Ge--Gong--Ning--Ouyang--Tay, Exact Half-Plane Characterization, and the Chromatic Exponential Trace Law}
+\title[Chromatic Log-Derivative Disproof and Bridge-Chain Amplification]{%
+Disproof of the Chromatic Log-Derivative Conjecture of Dong--Ge--Gong--Ning--Ouyang--Tay, Exact Half-Plane Characterization, and Bridge-Chain Amplification}
 
 \author{Research Manuscript}
 \date{December 29, 2026}
@@ -39,23 +40,23 @@ Disproof of the Chromatic Log-Derivative Conjecture of Dong--Ge--Gong--Ning--Ouy
 \begin{document}
 
 \begin{abstract}
-Let $P(G,x)$ be the chromatic polynomial of a simple graph $G$ on $n$ vertices with maximum degree $\Delta$. In 2021, Dong, Ge, Gong, Ning, Ouyang, and Tay (\emph{J.\ Graph Theory} \textbf{96}, 343--359) conjectured that for every graph $G$, every integer $k\ge 2$, and every negative real $x\in(-\infty,0)$,
+Let $P(G,x)$ be the chromatic polynomial of a simple graph $G$ on $n$ vertices with maximum degree $\Delta$. In 2021, Dong, Ge, Gong, Ning, Ouyang, and Tay (\emph{J.\ Graph Theory} \textbf{96}, 343--360) conjectured that for every graph $G$, every integer $k\ge 2$, and every negative real $x\in(-\infty,0)$,
 \[
-\frac{d^k}{dx^k}\Bigl(\ln\bigl[(-1)^n P(G,x)\bigr]\Bigr) \;<\; 0,
+f_G^{(k)}(x) := \frac{d^k}{dx^k}\Bigl(\ln\bigl[(-1)^n P(G,x)\bigr]\Bigr) \;<\; 0,
 \]
-a conjecture recently proved in restricted regimes $x\le -10\Delta k$ (Yang, 2026) and $x\le -3.01\Delta k$ (Ning--Yang, 2026).
+a conjecture recently proved in restricted linear regimes $x\le -10\Delta k$ (Yang, 2026) and $x\le -3.01\Delta k$ (Ning--Yang, 2026).
 
-We completely refute this conjecture for \emph{every} derivative order $k\ge 2$---including $k=2$, showing that $(-1)^n P(G,x)$ need not even be log-concave on $(-\infty,0)$---already within the class of \emph{subcubic ($\Delta=3$), planar, $2$-connected, bipartite, series-parallel} generalized theta graphs $\Theta_{s,p}$. First, we prove that as $s\to\infty$ with $x=-c/s$, the rescaled log-chromatic polynomial converges in $C^\infty((0,\infty))$ to $g_p(c)=(2-p)\ln c+(p-1)\ln(e^c-1)+\ln(e^c+p-1)$, whose $k$-th derivative satisfies $(-1)^k g_p^{(k)}(c)=\frac{(p-2)(k-1)!}{c^k}+O_k(e^{-c})>0$ for every $k\ge 2$ and every $p\ge 3$. Second, we exhibit explicit small counterexamples for $k=2$ ($\Theta_{19,4}$ on $74$ vertices at $x=-\frac{3}{20}$, bipartite $\Theta_{16,5}$ on $77$ vertices at $x=-\frac{1}{6}$, and subcubic $\Theta_{35,3}$ on $104$ vertices at $x=-\frac{2}{25}$), $k=3$ ($\Theta_{8,5}$, $n=37$), $k=4$ ($\Theta_{7,4}$, $n=26$), and $k=5$ at the integer point $x=-1$ ($\Theta_{8,3}$, $n=23$, $\Delta=3$). Third, via Pringsheim's theorem we establish an exact half-plane characterization: eventual negativity ($\forall x<0\ \exists K(x)\ \forall k\ge K(x),\ f_G^{(k)}(x)<0$) holds if and only if every chromatic root $r$ of $G$ satisfies $\RePart(r)\ge 0$. Consequently, every graph with a chromatic root in $\{\RePart(z)<0\}$ fails the conjecture for infinitely many $k$ at \emph{every} point of an open ray $(-\infty,x_*)$, proving that the linear $k$-factor in Ning--Yang's threshold $x\le -c\Delta k$ is unavoidable. Fourth, we establish the \emph{Chromatic Exponential Trace Law} $\lim_{k\to\infty}\frac{-(ck)^k}{(k-1)!}f_G^{(k)}(-ck)=\mathcal{E}_G(1/c):=\sum_{j=1}^n e^{-r_j/c}$ along linear rays $x=-ck$, revealing a sharp \emph{two-regime separation}: via exact fraction-free Routh--Hurwitz and Schur--Cohn certificates on the $14$-vertex planar graphs $\Theta_{5,3}$ ($\Delta=3$, subcubic) and $\Theta_{4,4}$ ($\Delta=4$, bipartite), all $13$ nonzero chromatic roots lie strictly inside $\{\RePart(r)>0\}$ (so fixed-$x$ eventual negativity holds), yet $\mathcal{E}_{\Theta_{5,3}}(3)<-\frac{1}{10}<0$ (numerically $\approx -0.1805$) and $\mathcal{E}_{\Theta_{4,4}}(3)\approx -0.3373<0$, forcing $f_G^{(k)}(-k/3)>0$ for \emph{every} sufficiently large $k$ and yielding an unconditional lower bound $c_{\mathrm{opt}} > \frac{1}{9}$ (numerically $>0.1209$) on Ning--Yang's universal constant. All $18$ finite counterexamples, Routh--Hurwitz/Schur--Cohn/Newton-trace certificates, and algebraic identities are formally verified without \texttt{Classical.choice} in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+We completely refute this conjecture for \emph{every} derivative order $k\ge 2$---including $k=2$, showing that $(-1)^n P(G,x)$ need not even be log-concave on $(-\infty,0)$---and map the exact analytic boundary between failure and validity across five main theorems. First, on generalized theta graphs $\Theta_{s,p}$ ($p\ge 3$; subcubic, planar, $2$-connected, bipartite, series-parallel), as $s\to\infty$ with $x=-c/s$ the rescaled log-chromatic polynomial converges in $C^\infty((0,\infty))$ to $g_p(c)=(2-p)\ln c+(p-1)\ln(e^c-1)+\ln(e^c+p-1)$, whose $k$-th derivative satisfies $(-1)^k g_p^{(k)}(c)=\frac{(p-2)(k-1)!}{c^k}+O_k(e^{-c})>0$ for every $k\ge 2$. Second, we exhibit explicit small counterexamples for $k=2,3,4,5$ ($\Theta_{19,4}$ on $74$ vertices, bipartite $\Theta_{16,5}$, subcubic $\Theta_{35,3}$, and integer $x=-1$ on $\Theta_{8,3}$ at $k=5$). Third, via Pringsheim's theorem we establish an exact half-plane characterization: fixed-$x$ eventual negativity holds if and only if every chromatic root satisfies $\RePart(r)\ge 0$. Fourth, we prove the \emph{Chromatic Exponential Trace Law} $\lim_{k\to\infty}\frac{-(ck)^k}{(k-1)!}f_G^{(k)}(-ck)=\mathcal{E}_G(1/c):=\sum_{j=1}^n e^{-r_j/c}$, showing on the $14$-vertex Hurwitz-stable planar graphs $\Theta_{5,3}$ and $\Theta_{4,4}$ that fixed-$x$ eventual negativity does not imply linear-ray negativity. Fifth, we introduce \emph{Bridge-Chain Amplification}, replacing the $r=0$ root contribution by the reduced trace $\widetilde{\mathcal{E}}_G(\tau)=\mathcal{E}_G(\tau)-(1-e^{-\tau})$ while preserving $\Delta(G)$, planarity, outerplanarity, and bipartiteness. This yields: (i) a $3$-line elementary proof that outerplanar, bipartite, subcubic ($\Delta=3$) bridge-chains of $C_s$ ($s\ge 10$) violate $k=2$ log-concavity despite having all roots on $|z-1|=1$ with $\RePart(r)>0.233$, and unbounded violation $\sup_{\Delta(G)=3,\,x<0} f_G^{(k)}(x)=+\infty$ for connected planar subcubic graphs; and (ii) unconditional lower bounds $c_{\mathrm{opt}}^{\mathrm{planar}} > \frac{2}{11}\approx 0.1818$ (via $8$-vertex $\Theta_{3,3}$) and $c_{\mathrm{opt}} > \frac{20}{87}\approx 0.22988$ (via the $10$-vertex Petersen graph minus one edge $P_{10}-e$, whose chromatic polynomial is verified directly from its $14$ edges by deletion-contraction), framing Ning--Yang's constant inside $c_{\mathrm{opt}}\in(0.22988, 3.01]$. All $23$ finite counterexamples, deletion-contraction, Routh--Hurwitz, Schur--Cohn, Newton-trace, and algebraic theorems are formally verified without \texttt{Classical.choice} in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
 \end{abstract}
 
 \subjclass[2010]{Primary 05C31; Secondary 05C15, 30C15, 26A51}
-\keywords{Chromatic polynomial, log-concavity, higher-order derivatives, generalized theta graphs, Pringsheim's theorem, chromatic roots, formal verification}
+\keywords{Chromatic polynomial, log-concavity, higher-order derivatives, generalized theta graphs, Petersen graph, Pringsheim's theorem, chromatic roots, formal verification}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-Let $G=(V,E)$ be a simple graph on $n=|V|\ge 1$ vertices with maximum degree $\Delta=\Delta(G)$, and let $P(G,x)$ denote its chromatic polynomial. Since $P(G,x)=\sum_{j=0}^{n} (-1)^{n-j} a_j x^j$ has strictly alternating signs (with $a_j\ge 0$ and $a_n=1$, and $a_j>0$ for all $c(G)\le j\le n$ where $c(G)$ is the number of connected components), the function
+Let $G=(V,E)$ be a simple graph on $n=|V|\ge 1$ vertices with maximum degree $\Delta=\Delta(G)$, and let $P(G,x)$ denote its chromatic polynomial. Since $P(G,x)=\sum_{j=0}^{n} (-1)^{n-j} a_j x^j$ has strictly alternating signs (with $a_j\ge 0$, $a_n=1$, and $a_j>0$ for all $c(G)\le j\le n$ where $c(G)$ is the number of connected components), the function
 \[
 Q_G(t) := (-1)^n P(G,-t) = \sum_{j=c(G)}^{n} a_j t^j
 \]
@@ -71,7 +72,7 @@ f_G^{(k)}(x) = \frac{d^k}{dx^k}\Bigl(\ln\bigl[(-1)^n P(G,x)\bigr]\Bigr) \;<\; 0.
 \end{equation}
 \medskip
 
-Equivalently, setting $t=-x>0$, \eqref{eq:dong-conj} asserts that $(-1)^k (\ln Q_G)^{(k)}(t) < 0$ for all $t>0$ and all $k\ge 2$; in particular, the base case $k=2$ asserts that $Q_G(t)=(-1)^n P(G,-t)$ is strictly log-concave on $(0,\infty)$, i.e., $Q_G''(t)Q_G(t) < Q_G'(t)^2$ for all $t>0$. Observe that when $P(G,z)=\prod_{j=1}^n(z-r_j)$ has only real nonnegative roots (for example, for every chordal graph),
+Equivalently, setting $t=-x>0$, \eqref{eq:dong-conj} asserts that $(-1)^k (\ln Q_G)^{(k)}(t) < 0$ for all $t>0$ and all $k\ge 2$; in particular, the base case $k=2$ asserts that $Q_G(t)=(-1)^n P(G,-t)$ is strictly log-concave on $(0,\infty)$, i.e., $Q_G''(t)Q_G(t) < Q_G'(t)^2$ for all $t>0$. When $P(G,z)=\prod_{j=1}^n(z-r_j)$ has only real nonnegative roots (for example, for every chordal graph),
 \begin{equation}\label{eq:root-sum}
 f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^{n}\frac{1}{(r_j-x)^k} \;<\; 0
 \end{equation}
@@ -79,7 +80,7 @@ holds trivially for every $k\ge 2$ and every $x<0$. Very recently, substantial e
 
 \subsection{Main results}
 
-In this paper, we show that Conjecture~\eqref{eq:dong-conj} is \emph{false for every single derivative order $k\ge 2$}---including log-concavity ($k=2$) itself---even for \emph{subcubic ($\Delta=3$), planar, $2$-connected, bipartite, series-parallel} graphs. Our counterexamples are the generalized theta graphs $\Theta_{s,p}$ consisting of two terminal vertices $u,v$ joined by $p$ internally disjoint paths of length $s$ (having $n=p(s-1)+2$ vertices, $ps$ edges, maximum degree $\Delta=p$ for $p\ge 2$, and being planar, $2$-connected, series-parallel, and bipartite whenever $s$ is even).
+In this paper, we show that Conjecture~\eqref{eq:dong-conj} is \emph{false for every single derivative order $k\ge 2$}---including log-concavity ($k=2$) itself---already within \emph{subcubic ($\Delta=3$), planar, $2$-connected, bipartite, series-parallel} graphs, and even within \emph{outerplanar} graphs whose chromatic roots all lie strictly inside $\{\RePart(r)>0.23\}$. Our primary family consists of the generalized theta graphs $\Theta_{s,p}$ (two terminal vertices $u,v$ joined by $p$ internally disjoint paths of length $s$; $n=p(s-1)+2$, $\Delta=p$, planar, $2$-connected, series-parallel, and bipartite for even $s$), together with bridge-chains of small Hurwitz-stable graphs such as $C_{10}$, $\Theta_{3,3}$, and the Petersen graph minus an edge $P_{10}-e$.
 
 \begin{theorem}[Universal Asymptotic Disproof for All $k\ge 2$ and All $p\ge 3$]\label{thm:asymp}
 Fix any integer $p\ge 3$, and define on $(0,\infty)$ the smooth limiting profile
@@ -92,11 +93,7 @@ Then for every integer $k\ge 2$ and every $c>0$,
 \;=\; (-1)^k g_p^{(k)}(c)
 \;=\; \frac{(p-2)(k-1)!}{c^k} + R_{p,k}(c),
 \end{equation}
-where $|R_{p,k}(c)|=O_{p,k}(e^{-c})$ as $c\to\infty$. In particular, for every integer $p\ge 3$ and every integer $k\ge 2$, there exists $c_0(p,k)>0$ such that for every $c\ge c_0(p,k)$ and all sufficiently large $s$,
-\[
-f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right) \;>\; 0.
-\]
-Specifically, for $k=2$ and $p=3$ (subcubic planar graphs), $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} \approx +0.0556 > 0$, whence $\Theta_{s,3}$ violates log-concavity ($k=2$) at $x=-2/s$ for all sufficiently large $s$.
+where $|R_{p,k}(c)|=O_{p,k}(e^{-c})$ as $c\to\infty$. In particular, for every integer $p\ge 3$ and every integer $k\ge 2$, there exists $c_0(p,k)>0$ such that for every $c\ge c_0(p,k)$ and all sufficiently large $s$, $f_{\Theta_{s,p}}^{(k)}(-c/s) > 0$. Specifically, for $k=2$ and $p=3$ (subcubic planar graphs), $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} \approx +0.0556 > 0$, whence $\Theta_{s,3}$ violates log-concavity ($k=2$) at $x=-2/s$ for all sufficiently large $s$.
 \end{theorem}
 
 \begin{theorem}[Explicit Small Counterexamples for $k=2,3,4,5$]\label{thm:explicit}
@@ -105,7 +102,7 @@ Conjecture~\eqref{eq:dong-conj} fails explicitly on the planar, $2$-connected, s
 
 \begin{table}[ht]
 \centering
-\caption{Explicit planar, $2$-connected, series-parallel counterexamples $\Theta_{s,p}$ to \eqref{eq:dong-conj} for $k=2,3,4,5$, all formally certified in Lean~4.16.0.}\label{tab:ce}
+\caption{Explicit planar, $2$-connected, series-parallel counterexamples $\Theta_{s,p}$ to \eqref{eq:dong-conj} for $k=2,3,4,5$, all formally certified with zero axioms in Lean~4.16.0.}\label{tab:ce}
 \small
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
@@ -135,7 +132,7 @@ x_0 \in \left(-\infty,\;\frac{\alpha^2+\beta^2}{2\alpha}\right),
 there exist \emph{infinitely many} integers $k\ge 2$ for which $f_G^{(k)}(x_0) > 0$.
 \end{theorem}
 
-\begin{theorem}[Chromatic Exponential Trace Law and Sharp Two-Regime Separation]\label{thm:exptrace}
+\begin{theorem}[Chromatic Exponential Trace Law and Two-Regime Separation]\label{thm:exptrace}
 For any finite graph $G$ on $n$ vertices with chromatic roots $r_1,\dots,r_n\in\C$ (counted with multiplicity), define its \emph{chromatic exponential trace}
 \[
 \mathcal{E}_G(\tau) := \sum_{j=1}^{n} e^{-\tau r_j} \qquad (\tau > 0).
@@ -146,27 +143,45 @@ For any finite graph $G$ on $n$ vertices with chromatic roots $r_1,\dots,r_n\in\
 \lim_{k\to\infty} \frac{-(ck)^k}{(k-1)!}\, f_G^{(k)}(-ck) \;=\; \mathcal{E}_G\!\left(\frac{1}{c}\right).
 \end{equation}
 In particular, whenever $\mathcal{E}_G(1/c)<0$, one has $f_G^{(k)}(-ck)>0$ for \emph{every} sufficiently large $k$.
-\item \textup{(Sharp two-regime separation: Hurwitz-stable graphs that fail linear rays.)} Fixed-$x$ eventual negativity ($\RePart(r_j)\ge 0$ for all $j$, Theorem~\ref{thm:pringsheim}) does \emph{not} imply linear-ray negativity. Specifically, on the $14$-vertex planar, $2$-connected, series-parallel graphs $\Theta_{5,3}$ ($\Delta=3$, subcubic) and $\Theta_{4,4}$ ($\Delta=4$, bipartite):
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item Every nonzero chromatic root of $\Theta_{5,3}$ and of $\Theta_{4,4}$ lies strictly inside the open right half-plane $\{\RePart(r)>0\}$ (certified by exact fraction-free Routh--Hurwitz arrays in Lean~4.16.0), so both graphs satisfy fixed-$x$ eventual negativity at every $x<0$.
-\item Every chromatic root of $\Theta_{5,3}$ satisfies $|r_j|<3$ (exact Schur--Cohn certificate), and exact Newton power sums up to order $M=34$ with explicit tail enclosure certify $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$ (numerically $\mathcal{E}_{\Theta_{5,3}}(3)\approx -0.1805<0$; similarly $\mathcal{E}_{\Theta_{4,4}}(3)\approx -0.3373<0$).
-\end{enumerate}
-Consequently, $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for \emph{every} sufficiently large $k$ (first at $k=25$, and along $x=-k/4$ already at $k=13$), and $f_{\Theta_{4,4}}^{(k)}(-k/3)>0$ for every sufficiently large $k$ (first at $k=19$).
-\item \textup{(Quantitative lower bound on Ning--Yang's universal constant.)} Any universal constant $c_{\mathrm{opt}}>0$ such that $x\le -c_{\mathrm{opt}}\Delta(G)k \implies f_G^{(k)}(x)<0$ for all graphs $G$ and all $k\ge 2$ must satisfy the Lean-certified lower bound
-\[
-c_{\mathrm{opt}} \;>\; \frac{1}{9} \approx 0.1111
-\]
-(from $\Theta_{5,3}$ with $\Delta=3$ and $c=1/3$, and numerically $c_{\mathrm{opt}} > 0.1209$ since $\mathcal{E}_{\Theta_{5,3}}(2.756)<0$).
+\item \textup{(Sharp two-regime separation on single $14$-vertex planar graphs.)} Fixed-$x$ eventual negativity ($\RePart(r_j)\ge 0$ for all $j$, Theorem~\ref{thm:pringsheim}) does \emph{not} imply linear-ray negativity. On the $14$-vertex planar, $2$-connected, series-parallel graphs $\Theta_{5,3}$ ($\Delta=3$, subcubic) and $\Theta_{4,4}$ ($\Delta=4$, bipartite), all $13$ nonzero chromatic roots lie strictly inside $\{\RePart(r)>0\}$ (Routh--Hurwitz certified in Lean~4.16.0), yet every root of $\Theta_{5,3}$ satisfies $|r_j|<3$ (Schur--Cohn certified) and $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$ (numerically $\approx -0.1805$; similarly $\mathcal{E}_{\Theta_{4,4}}(3)\approx -0.3373<0$). Hence $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for every sufficiently large $k$.
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Unavoidability of Linear $k$-Scaling and Root-Modulus Threshold]\label{cor:scaling}
+\begin{theorem}[Bridge-Chain Amplification, Outerplanar $k=2$ Failure, and Sharp Lower Bound on $c_{\mathrm{opt}}$]\label{thm:bridge}
+Let $G$ be a connected graph with maximum degree $\Delta\ge 3$ possessing two vertices $a,b$ (possibly equal if $\deg(a)\le\Delta-2$) of degrees at most $\Delta-1$. For $m\ge 1$, let $G^{(m)}$ denote the \emph{bridge-chain} of $m$ copies of $G$ linked sequentially by $m-1$ bridges joining copy $i$'s vertex $b$ to copy $i+1$'s vertex $a$. Then $G^{(m)}$ is connected with $\Delta(G^{(m)})=\Delta$, preserves planarity, outerplanarity, bipartiteness, and series-parallel structure, and satisfies
+\begin{align}
+f_{G^{(m)}}^{(k)}(x) &= m\,f_G^{(k)}(x) + (m-1)(k-1)!\left(\frac{1}{(-x)^k}-\frac{1}{(1-x)^k}\right), \label{eq:bridge-fk}\\
+\mathcal{E}_{G^{(m)}}(\tau) &= (1-e^{-\tau}) + m\,\widetilde{\mathcal{E}}_G(\tau), \qquad \widetilde{\mathcal{E}}_G(\tau) := \mathcal{E}_G(\tau) - (1-e^{-\tau}) = e^{-\tau} + \sum_{r_j\neq 0} e^{-\tau r_j}. \label{eq:bridge-trace}
+\end{align}
+Consequently:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For every $\Delta\ge 3$ and every constant $C>0$, there exists a planar bipartite graph $G$ with $\Delta(G)=\Delta$, a point $x_0<-C$, and infinitely many $k\ge 2$ such that $f_G^{(k)}(x_0)>0$. Thus no $k$-independent negative threshold $x\le -C(\Delta)$ can suffice in \eqref{eq:dong-conj}, and the dependence on $k$ in \cite{Yan26,NY26} is structurally unavoidable.
-\item Conversely, if $R(G):=\max\{|r|:P(G,r)=0\}$, then $f_G^{(k)}(x)<0$ holds for every $k\ge 2$ and every
+\item \textup{(Elementary $k=2$ disproof for outerplanar, bipartite, subcubic, Hurwitz-stable graphs.)} For every cycle $C_s$ with $s\ge 10$ (starting at the $10$-cycle $C_{10}$), the bridge-chain $C_s^{(m)}$ is connected, outerplanar, subcubic ($\Delta=3$), bipartite for even $s$, and has all chromatic roots on the circle $|z-1|=1$ (for $C_{10}$, every nonzero root satisfies $\RePart(r)\ge 1-\cos(2\pi/9)>0.233$), yet
 \[
-x \;<\; -\frac{R(G)}{\sin(\pi/(2k))} \quad\text{(in particular, } x < -R(G)\,k\text{)}.
+\lim_{x\to 0^-}\Bigl(f_{C_s}''(x) + \frac{1}{x^2} - \frac{1}{(1-x)^2}\Bigr) \;=\; \frac{s^2 - 8s - 12}{12} \;>\; 0,
 \]
+so for all sufficiently large $m$ there exists $x_0<0$ with $f_{C_s^{(m)}}''(x_0)>0$. Moreover, taking $G=\Theta_{35,3}$ shows that for every $k\ge 2$, $\sup\{f_H^{(k)}(x) : H\text{ connected, planar, }\Delta(H)=3,\;x<0\} = +\infty$.
+\item \textup{(Sharp Lean-certified lower bounds on Ning--Yang's constant $c_{\mathrm{opt}}$.)} Let $c_{\mathrm{opt}}>0$ be the infimum of constants $c$ such that $x\le -c\Delta(G)k \implies f_G^{(k)}(x)<0$ for all graphs $G$ and $k\ge 2$ (so $c_{\mathrm{opt}}\le 3.01$ by \cite{NY26}). Then:
+\begin{itemize}
+\item Within \emph{planar, subcubic ($\Delta=3$), series-parallel} graphs, the $8$-vertex Hurwitz-stable graph $\Theta_{3,3}$ satisfies $|r_j|<3$ and $\widetilde{\mathcal{E}}_{\Theta_{3,3}}(\frac{11}{6})<-\frac{1}{250}<0$, yielding the Lean-certified lower bound
+\[
+c_{\mathrm{opt}}^{\mathrm{planar}} \;>\; \frac{2}{11} \approx 0.18181.
+\]
+\item Within \emph{subcubic ($\Delta=3$), girth-$5$} graphs, the $10$-vertex Petersen graph minus one edge $P_{10}-e$ has all $9$ nonzero chromatic roots in $\{\RePart(r)>0.79\}\cap\{|r|<3\}$ and satisfies $\widetilde{\mathcal{E}}_{P_{10}-e}(\frac{29}{20})<-\frac{1}{200}<0$, yielding the unconditional Lean-certified lower bound
+\[
+c_{\mathrm{opt}} \;>\; \frac{20}{87} \approx 0.22988 \qquad\text{(numerically } c_{\mathrm{opt}} > 0.2309\text{)}.
+\]
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unavoidability of Linear $k$-Scaling and Shifted-Disk Positive Threshold]\label{cor:scaling}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\Delta\ge 3$ and every constant $C>0$, there exists a planar bipartite graph $G$ with $\Delta(G)=\Delta$, a point $x_0<-C$, and infinitely many $k\ge 2$ such that $f_G^{(k)}(x_0)>0$. Thus no $k$-independent negative threshold $x\le -C(\Delta)$ can suffice in \eqref{eq:dong-conj}.
+\item Conversely, if all chromatic roots of $G$ lie in the closed disk $\{z\in\C : |z-a|\le \rho\}$ for some $a\ge 0$ and $\rho>0$, then $f_G^{(k)}(x)<0$ holds for every $k\ge 2$ and every
+\[
+x \;<\; a - \frac{\rho}{\sin(\pi/(2k))} \quad\text{(in particular, } x < a - \rho\,k\text{)}.
+\]
+Combining $a=0$ with the Fern\'andez--Procacci chromatic root bound $R(G)\le 6.9077\,\Delta$ \cite{FP08} gives a $3$-line proof of \eqref{eq:dong-conj} for $x < -6.9077\,\Delta k$ (asymptotically $-\frac{2}{\pi}R(G)k\approx -4.40\,\Delta k$), conceptually framing the linear-$k$ thresholds of \cite{Yan26,NY26}.
 \end{enumerate}
 \end{corollary}
 
@@ -190,166 +205,147 @@ where
 \end{lemma}
 
 \begin{proof}
-This classical formula (cf.\ \cite{BH99,Sok04}) follows directly from conditioning on whether the two terminal vertices $u,v$ receive the same color or distinct colors in a proper $x$-coloring. If $c(u)=c(v)$ ($x$ choices), each of the $p$ internally disjoint $u$--$v$ paths of length $s$ can be properly colored independently in $P(C_s,x)/x = A_s(x)$ ways. If $c(u)\neq c(v)$ ($x(x-1)$ choices), each path corresponds to a proper coloring of $C_{s+1}$ with fixed distinct colors on an edge, giving $P(C_{s+1},x)/(x(x-1)) = B_s(x)$ ways. This proves \eqref{eq:theta-P}.
-
-At $x=-t$, we have $x-1=-(t+1)$, whence
-\[
-A_s(-t) = \frac{(-1)^s(t+1)^s - (-1)^s(t+1)}{-t} = (-1)^{s-1}\tilde{a}_s(t),
-\qquad
-B_s(-t) = \frac{(-1)^s(t+1)^s - (-1)^s}{-t} = (-1)^{s-1}\tilde{b}_s(t).
-\]
-Since $n=p(s-1)+2$, $(-1)^n = (-1)^{p(s-1)}$ cancels the factor $(-1)^{p(s-1)}$ from $A_s(-t)^p$ and $B_s(-t)^p$, giving
-\[
-Q_{s,p}(t) = (-t)\tilde{a}_s(t)^p + (-t)(-t-1)\tilde{b}_s(t)^p = t(t+1)\tilde{b}_s(t)^p - t\tilde{a}_s(t)^p,
-\]
-and the polynomial sums in \eqref{eq:ab-tilde} follow from the geometric identity $(u^s-1)/(u-1)=\sum_{j=0}^{s-1}u^j$ at $u=t+1$.
+This classical formula (cf.\ \cite{BH99,Sok04}) follows directly from conditioning on whether the two terminal vertices $u,v$ receive the same color or distinct colors in a proper $x$-coloring: if $c(u)=c(v)$ ($x$ choices), each of the $p$ paths can be colored independently in $P(C_s,x)/x = A_s(x)$ ways; if $c(u)\neq c(v)$ ($x(x-1)$ choices), each path has $P(C_{s+1},x)/(x(x-1)) = B_s(x)$ colorings. Setting $x=-t$ gives $A_s(-t)=(-1)^{s-1}\tilde{a}_s(t)$ and $B_s(-t)=(-1)^{s-1}\tilde{b}_s(t)$; since $n=p(s-1)+2$, $(-1)^n=(-1)^{p(s-1)}$ cancels the sign from the $p$-th powers and yields \eqref{eq:theta-Q}--\eqref{eq:ab-tilde}.
 \end{proof}
 
 \section{Proofs of the Main Theorems}\label{sec:proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:asymp}]
-Fix an integer $p\ge 3$. For any $c>0$ and $s\ge 2$, substitute $t=c/s$ into \eqref{eq:theta-Q}. Using $\tilde{a}_s(t)=\tilde{b}_s(t)-1$, we factor out $\tilde{b}_s(t)^p$:
+Fix an integer $p\ge 3$. Substituting $t=c/s$ into \eqref{eq:theta-Q} and using $\tilde{a}_s(t)=\tilde{b}_s(t)-1$, we factor out $\tilde{b}_s(t)^p$:
 \[
 Q_{s,p}\!\left(\frac{c}{s}\right)
 = \frac{c}{s}\,\tilde{b}_s\!\left(\frac{c}{s}\right)^{\!p}
 \left[\left(1+\frac{c}{s}\right) - \left(1 - \frac{1}{\tilde{b}_s(c/s)}\right)^{\!p}\right].
 \]
-Set $u_s(c) := \frac{1}{s}\tilde{b}_s(c/s) = \frac{(1+c/s)^s - 1}{c}$. On every compact subset $K\subset(0,\infty)$---and in fact on every compact subset of the open right half-plane $\{\RePart(z)>0\}$ avoiding the zeros of $(e^z-1)/z$---the holomorphic functions $u_s(z) = \frac{(1+z/s)^s - 1}{z}$ converge uniformly as $s\to\infty$ to $u_\infty(z) := \frac{e^z - 1}{z}$, which is nonvanishing on $(0,\infty)$.
-
-Similarly, define the holomorphic functions
+Set $u_s(z) := \frac{1}{s}\tilde{b}_s(z/s) = \frac{(1+z/s)^s - 1}{z}$ and
 \[
 W_s(z) := s\left[\left(1+\frac{z}{s}\right) - \left(1 - \frac{1}{s\,u_s(z)}\right)^{\!p}\right]
 = z + \frac{p}{u_s(z)} - \sum_{j=2}^{p}\binom{p}{j}\frac{(-1)^j}{s^{j-1} u_s(z)^j}.
 \]
-As $s\to\infty$, $W_s(z)$ converges uniformly on compact subsets of a complex neighborhood of $(0,\infty)$ to the strictly positive function
-\[
-W_\infty(z) := z + \frac{p}{u_\infty(z)} = z\left(1 + \frac{p}{e^z - 1}\right) = \frac{z(e^z + p - 1)}{e^z - 1}.
-\]
-Taking logarithms, up to the $c$-independent additive constant $(p-2)\ln s$, the functions
+On a complex neighborhood of $(0,\infty)$ avoiding $2\pi i\Z$, $u_s(z)\to u_\infty(z):=\frac{e^z-1}{z}$ and $W_s(z)\to W_\infty(z):=\frac{z(e^z+p-1)}{e^z-1}$ uniformly on compact subsets, with both limits strictly positive on $(0,\infty)$. Hence the holomorphic functions
 \[
 G_{s,p}(z) := \ln Q_{s,p}\!\left(\frac{z}{s}\right) - (p-2)\ln s
 = \ln z + p\ln u_s(z) + \ln W_s(z)
 \]
-are holomorphic on a neighborhood of $(0,\infty)$ and converge uniformly on compact subsets of that neighborhood to
-\begin{align*}
-g_p(z) &:= \ln z + p\ln\frac{e^z - 1}{z} + \ln\frac{z(e^z + p - 1)}{e^z - 1} \\
-&= (2-p)\ln z + (p-1)\ln(e^z - 1) + \ln(e^z + p - 1).
-\end{align*}
-By Cauchy's integral formula for derivatives of uniformly convergent holomorphic sequences, $G_{s,p}^{(k)}(c)\to g_p^{(k)}(c)$ for every $k\ge 1$ and every $c>0$. Since $f_{\Theta_{s,p}}(x) = \ln Q_{s,p}(-x)$, the chain rule gives
-\[
-\frac{1}{s^k}\, f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right) = (-1)^k G_{s,p}^{(k)}(c) \;\longrightarrow\; (-1)^k g_p^{(k)}(c).
-\]
-Now compute the $k$-th derivative of \eqref{eq:gp} for $k\ge 2$:
-\[
-\ln(e^c - 1) = c + \ln(1 - e^{-c}), \qquad \ln(e^c + p - 1) = c + \ln\bigl(1 + (p-1)e^{-c}\bigr).
-\]
-The linear term $pc$ vanishes under $d^k/dc^k$ for every $k\ge 2$. For the first term,
-\[
-(-1)^k \frac{d^k}{dc^k}\bigl((2-p)\ln c\bigr)
-= (-1)^k (2-p)\frac{(-1)^{k-1}(k-1)!}{c^k}
-= \frac{(p-2)(k-1)!}{c^k}.
-\]
-Meanwhile, both $\ln(1-e^{-c}) = -\sum_{m=1}^\infty \frac{e^{-mc}}{m}$ and $\ln(1+(p-1)e^{-c}) = \sum_{m=1}^\infty \frac{(-1)^{m-1}(p-1)^m}{m}e^{-mc}$ (convergent for $e^c > p-1$) have $k$-th derivatives decaying as $O_{p,k}(e^{-c})$ as $c\to\infty$. Since $p\ge 3$ implies $p-2\ge 1 > 0$, we obtain $(-1)^k g_p^{(k)}(c) > 0$ for all sufficiently large $c$, proving \eqref{eq:asymp-lim} and the theorem. Finally, at $k=2$ and $p=3$, direct differentiation gives
-\[
-g_3''(c) = \frac{1}{c^2} - \frac{2e^c}{(e^c-1)^2} + \frac{2e^c}{(e^c+2)^2},
-\]
-and at $c=2$ (using $7.38 < e^2 < 7.40$) we have $g_3''(2) > \frac{1}{4} - \frac{2\cdot 7.40}{6.38^2} + \frac{2\cdot 7.38}{9.40^2} > +0.053 > 0$.
+converge uniformly on compact subsets of a neighborhood of $(0,\infty)$ to $g_p(z)=(2-p)\ln z + (p-1)\ln(e^z - 1) + \ln(e^z + p - 1)$. By Cauchy's integral formula, $G_{s,p}^{(k)}(c)\to g_p^{(k)}(c)$ for every $k\ge 1$ and $c>0$, so $\frac{1}{s^k}f_{\Theta_{s,p}}^{(k)}(-c/s) = (-1)^k G_{s,p}^{(k)}(c) \to (-1)^k g_p^{(k)}(c)$.
+
+Writing $\ln(e^c-1)=c+\ln(1-e^{-c})$ and $\ln(e^c+p-1)=c+\ln(1+(p-1)e^{-c})$, the linear term $pc$ vanishes under $d^k/dc^k$ ($k\ge 2$), while $(-1)^k \frac{d^k}{dc^k}((2-p)\ln c)=\frac{(p-2)(k-1)!}{c^k}$ and the remaining two logarithms have $k$-th derivatives $O_{p,k}(e^{-c})$ as $c\to\infty$. Since $p\ge 3$ implies $p-2\ge 1>0$, $(-1)^k g_p^{(k)}(c)>0$ for all sufficiently large $c$. At $k=2, p=3$, $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} > 0$ (certified from $7.38<e^2<7.40$ in Lean~4).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:explicit}]
-For a rational test point $x_0 = -\nu/\delta$ ($\nu,\delta\in\N_{>0}$), set $t = (\nu+u)/\delta$ in \eqref{eq:theta-Q}. Multiplying by $\delta^{p(s-1)+2}$ clears all denominators and yields the exact integer polynomial
+For $x_0 = -\nu/\delta$ ($\nu,\delta\in\N_{>0}$), set $t = (\nu+u)/\delta$ in \eqref{eq:theta-Q}. Multiplying by $\delta^{p(s-1)+2}$ clears all denominators and yields the exact integer polynomial
 \begin{equation}\label{eq:cleared-poly}
 \widetilde{Q}(u) := \delta^{p(s-1)+2} Q_{s,p}\!\left(\frac{\nu+u}{\delta}\right)
 = (\nu+u)\Bigl[(\nu+\delta+u)\,B(u)^p - \delta\,A(u)^p\Bigr] = \sum_{m\ge 0} q_m u^m,
 \end{equation}
-where $B(u) := \sum_{j=0}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$ and $A(u) := \sum_{j=1}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$. Since $q_0 = \widetilde{Q}(0) > 0$ and $(\ln \widetilde{Q})'(u) = \widetilde{Q}'(u)/\widetilde{Q}(u) = \sum_{m\ge 0} L_m u^m$ satisfies
-\[
-f_{\Theta_{s,p}}^{(k)}(x_0) = (-1)^k (k-1)!\,\delta^k L_{k-1},
-\]
-clearing the positive denominator $q_0^k$ gives exact integer polynomial criteria for $f_{\Theta_{s,p}}^{(k)}(x_0) > 0$:
-\begin{align*}
-k=2:\quad & N_2 := 2q_2 q_0 - q_1^2 > 0,\\
-k=3:\quad & -N_3 := 3q_2 q_1 q_0 - 3q_3 q_0^2 - q_1^3 > 0,\\
-k=4:\quad & N_4 := 4q_4 q_0^3 - 4q_3 q_1 q_0^2 - 2q_2^2 q_0^2 + 4q_2 q_1^2 q_0 - q_1^4 > 0,\\
-k=5:\quad & -N_5 := -\bigl(5q_5 q_0^4 - 5q_4 q_1 q_0^3 - 5q_3 q_2 q_0^3 + 5q_3 q_1^2 q_0^2 + 5q_2^2 q_1 q_0^2 - 5q_2 q_1^3 q_0 + q_1^5\bigr) > 0.
-\end{align*}
-Evaluating these exact integer expressions for each entry of Table~\ref{tab:ce} (formally verified inside the Lean~4.16.0 kernel via \texttt{decide}, Section~\ref{sec:lean}) establishes $f_{\Theta_{s,p}}^{(k)}(x_0) > 0$ in every case.
+where $B(u) := \sum_{j=0}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$ and $A(u) := \sum_{j=1}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$. Expanding $(\ln \widetilde{Q})'(u) = \widetilde{Q}'(u)/\widetilde{Q}(u) = \sum_{m\ge 0} L_m u^m$ gives $f_{\Theta_{s,p}}^{(k)}(x_0) = (-1)^k (k-1)!\,\delta^k L_{k-1}$; clearing the positive denominator $q_0^k$ yields exact integer criteria $N_2>0$, $-N_3>0$, $N_4>0$, $-N_5>0$ for $k=2,3,4,5$, each verified inside the Lean~4.16.0 kernel for Table~\ref{tab:ce}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:pringsheim}]
-Let $r_1,\dots,r_n\in\C$ be the roots of $P(G,z)$ counted with multiplicity, and let $c=c(G)\ge 1$ be the multiplicity of the root $r=0$.
+Let $r_1,\dots,r_n\in\C$ be the roots of $P(G,z)$ counted with multiplicity, and let $c=c(G)\ge 1$ be the multiplicity of $r=0$.
 
-\emph{(ii) $\Rightarrow$ (i).} Suppose $\RePart(r_j)\ge 0$ for every $j$. Fix any $x<0$. If $n=c$ (empty graph), $f_G^{(k)}(x) = -c(k-1)!/(-x)^k < 0$ for all $k\ge 1$. Otherwise, for every nonzero root $r_j=\alpha_j+i\beta_j$ ($\alpha_j\ge 0$, $(\alpha_j,\beta_j)\neq(0,0)$), we have the strict inequality
-\[
-|r_j - x|^2 = (\alpha_j - x)^2 + \beta_j^2 = x^2 - 2\alpha_j x + \alpha_j^2 + \beta_j^2 \;>\; x^2 = (-x)^2,
-\]
-since $-2\alpha_j x\ge 0$ and $\alpha_j^2+\beta_j^2 > 0$. Setting $\rho(x) := \max_{r_j\neq 0} \frac{-x}{|r_j-x|} < 1$, \eqref{eq:root-sum} gives
+\emph{(ii) $\Rightarrow$ (i).} Suppose $\RePart(r_j)\ge 0$ for every $j$, and fix $x<0$. If $n=c$, $f_G^{(k)}(x) = -c(k-1)!/(-x)^k < 0$. Otherwise, every nonzero root $r_j=\alpha_j+i\beta_j$ satisfies $|r_j-x|^2 = x^2 - 2\alpha_j x + \alpha_j^2 + \beta_j^2 > x^2$, so $\rho(x) := \max_{r_j\neq 0} \frac{-x}{|r_j-x|} < 1$ and
 \[
 \frac{-(-x)^k f_G^{(k)}(x)}{(k-1)!}
 = c + \sum_{r_j\neq 0}\left(\frac{-x}{r_j-x}\right)^{\!k}
 \;\ge\; c - (n-c)\,\rho(x)^k \;>\; 0
 \]
-for all $k > \frac{\ln((n-c)/c)}{\ln(1/\rho(x))}$, proving (i).
+for all $k > \ln((n-c)/c)/\ln(1/\rho(x))$.
 
-\emph{(i) $\Rightarrow$ (ii).} Suppose $P(G,z)$ has a root $r_*=\alpha+i\beta$ with $\alpha=\RePart(r_*)<0$. Choose any real number $x_0$ satisfying $x_0 < \frac{\alpha^2+\beta^2}{2\alpha} < 0$. Because $\alpha < 0$, multiplying by $2\alpha$ reverses the inequality: $2\alpha x_0 > \alpha^2 + \beta^2$, which rearranges to
+\emph{(i) $\Rightarrow$ (ii).} Suppose $P(G,z)$ has a root $r_*=\alpha+i\beta$ with $\alpha<0$, and choose any $x_0 < \frac{\alpha^2+\beta^2}{2\alpha} < 0$. Multiplying by $2\alpha<0$ yields $2\alpha x_0 > \alpha^2+\beta^2$, whence $|r_*-x_0|^2 = x_0^2 + (\alpha^2+\beta^2 - 2\alpha x_0) < x_0^2$. Let $R := \min_{1\le j\le n}|r_j - x_0| > 0$; then $R \le |r_* - x_0| < -x_0$, so $x_0 + R < 0$. The holomorphic function
 \[
-|r_* - x_0|^2 = (\alpha - x_0)^2 + \beta^2 = x_0^2 + (\alpha^2+\beta^2 - 2\alpha x_0) \;<\; x_0^2 = (-x_0)^2.
+h(w) := -f_G'(x_0 + w) = \sum_{j=1}^{n}\frac{1}{r_j - x_0 - w} = \sum_{k=0}^{\infty} \left(-\frac{f_G^{(k+1)}(x_0)}{k!}\right) w^k
 \]
-Let $R := \min_{1\le j\le n}|r_j - x_0| > 0$. Then $R \le |r_* - x_0| < -x_0$, so the real point $x_0 + R$ is \emph{strictly negative}: $x_0 + R < 0$. Consider the holomorphic function
-\[
-h(w) := -f_G'(x_0 + w) = \sum_{j=1}^{n}\frac{1}{r_j - x_0 - w} = \sum_{k=0}^{\infty} \left(-\frac{f_G^{(k+1)}(x_0)}{k!}\right) w^k.
-\]
-Its Taylor series at $w=0$ has exact radius of convergence $R$ (the distance to the nearest pole $r_j-x_0$). However, since $(-1)^n P(G,x) > 0$ for all $x<0$, the strictly negative real number $x_0+R$ is \emph{not} a root of $P(G,z)$, so $h(w)$ is analytic at $w=+R$. By Pringsheim's theorem (every power series with finite radius of convergence $R$ and eventually nonnegative coefficients has a singularity at $w=+R$), the coefficients $-\frac{f_G^{(k+1)}(x_0)}{k!}$ cannot be nonnegative for all sufficiently large $k$. Hence $f_G^{(k)}(x_0)>0$ for infinitely many $k\ge 2$, contradicting (i).
+has exact radius of convergence $R$ at $w=0$, yet is analytic at $w=+R$ because $x_0+R<0$ is not a root of $P(G,z)$. By Pringsheim's theorem, the coefficients $-f_G^{(k+1)}(x_0)/k!$ cannot be eventually nonnegative, so $f_G^{(k)}(x_0)>0$ for infinitely many $k\ge 2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exptrace}]
-(a) Substituting $x=-ck$ into \eqref{eq:root-sum} gives
+(a) Substituting $x=-ck$ into \eqref{eq:root-sum} gives $\frac{-(ck)^k}{(k-1)!} f_G^{(k)}(-ck) = \sum_{j=1}^{n} (1 + \frac{r_j}{ck})^{-k} \to \sum_{j=1}^n e^{-r_j/c} = \mathcal{E}_G(1/c)$ as $k\to\infty$.
+
+(b) For $G=\Theta_{5,3}$ ($n=14$, $\Delta=3$), Lemma~\ref{lem:theta-formula} gives $Q_{\Theta_{5,3}}(t)/t = t^{13} + 15t^{12} + 105t^{11} + 455t^{10} + 1365t^9 + 3003t^8 + 5005t^7 + 6435t^6 + 6435t^5 + 5002t^4 + 2985t^3 + 1320t^2 + 395t + 61$. Exact fraction-free Routh--Hurwitz arrays (Lean~4.16.0, Section~\ref{sec:lean}) certify that all $13$ nonzero chromatic roots of $\Theta_{5,3}$ and $\Theta_{4,4}$ lie strictly in $\{\RePart(r)>0\}$. Exact integer Schur--Cohn reduction on $Q_{\Theta_{5,3}}(3w)/(3w)$ verifies $|r_j|<3$ for all roots of $\Theta_{5,3}$. Expanding $\mathcal{E}_{\Theta_{5,3}}(3) = 1 + \sum_{m=0}^{34}\frac{(-3)^m}{m!}p_m + R_{34}$ via exact integer Newton power sums $p_m=\sum_{j=1}^{13} r_j^m$ (with $|p_m|\le 13\cdot 3^m$, so $|R_{34}|\le\frac{13\cdot 9^{35}}{35!}\cdot\frac{36}{27}<\frac{1}{1000}$) certifies $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$ in Lean~4.16.0. By part (a), $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for all sufficiently large $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+For any two graphs $H_1,H_2$ joined by a single bridge $uv$ ($u\in V(H_1), v\in V(H_2)$), the classical chromatic gluing formula gives $P(H_1\text{---}H_2,x) = \frac{x-1}{x}P(H_1,x)P(H_2,x)$. By induction on $m$, the bridge-chain $G^{(m)}$ has $mn$ vertices, maximum degree $\Delta(G^{(m)})=\Delta$ (since bridges attach at vertices of degree $\le\Delta-1$), preserves planarity, outerplanarity, bipartiteness, and series-parallel structure, and satisfies
 \[
-\frac{-(ck)^k}{(k-1)!}\, f_G^{(k)}(-ck)
-= \sum_{j=1}^{n} \frac{(ck)^k}{(r_j + ck)^k}
-= \sum_{j=1}^{n} \left(1 + \frac{r_j}{ck}\right)^{\!-k}.
+P(G^{(m)}, x) = \left(\frac{x-1}{x}\right)^{m-1} P(G, x)^m
+\;\Longrightarrow\;
+(-1)^{mn}P(G^{(m)},x) = \left(\frac{1-x}{-x}\right)^{m-1}\bigl((-1)^n P(G,x)\bigr)^m.
 \]
-Because this is a finite sum of $n$ terms and $\lim_{k\to\infty}(1+z/k)^{-k}=e^{-z}$ for every $z\in\C$, taking $k\to\infty$ immediately yields \eqref{eq:exp-trace-lim}. If $\mathcal{E}_G(1/c)<0$, then the left-hand side is strictly negative for all sufficiently large $k$, whence $f_G^{(k)}(-ck)>0$ for every sufficiently large $k$.
-
-(b) For $G=\Theta_{5,3}$ ($n=14$, $\Delta=3$), Lemma~\ref{lem:theta-formula} yields
-\begin{align*}
-\frac{Q_{\Theta_{5,3}}(t)}{t} &= t^{13} + 15t^{12} + 105t^{11} + 455t^{10} + 1365t^9 + 3003t^8 + 5005t^7 \\
-&\quad + 6435t^6 + 6435t^5 + 5002t^4 + 2985t^3 + 1320t^2 + 395t + 61.
-\end{align*}
-The zeros of $Q_G(t)/t$ are precisely $\{-r_j : r_j\neq 0\}$, so $\RePart(r_j)>0$ for all $13$ nonzero chromatic roots of $G$ if and only if $Q_G(t)/t$ is Hurwitz-stable (all zeros in $\{\RePart(t)<0\}$). By the classical Routh--Hurwitz criterion (applied in exact fraction-free integer form via Bareiss-style division-free pivots to avoid denominators), positivity of the $14$ leading pivots certifies strict Hurwitz stability of $Q_{\Theta_{5,3}}(t)/t$ and likewise of $Q_{\Theta_{4,4}}(t)/t$ (both verified with zero axioms in Lean~4.16.0, Section~\ref{sec:lean}). Hence all $13$ nonzero chromatic roots of $\Theta_{5,3}$ and $\Theta_{4,4}$ satisfy $\RePart(r_j)>0$.
-
-Next, for $P_0(z):=Q_{\Theta_{5,3}}(z)/z = \sum_{j=0}^{13} a_j z^j$, all roots of $P_0$ satisfy $|r_j|<3$ if and only if the rescaled polynomial $H(w):=P_0(3w)=\sum_{j=0}^{13} h_j w^j$ has all $13$ roots strictly inside the open unit disk $\{|w|<1\}$. Applying the exact Schur--Cohn reduction $H_{k-1}(w) := (h_k H_k(w) - h_0 H_k^*(w))/w$ (where $H_k^*(w)=w^k H_k(1/w)$) over $\Z$ and verifying $|h_k| > |h_0|$ at all $13$ steps (by Rouch\'e's theorem on $|w|=1$, each step reduces the number of zeros inside $\{|w|<1\}$ by $1$) certifies $|r_j|<3$ for every chromatic root of $\Theta_{5,3}$ (zero-axiom kernel proof in Section~\ref{sec:lean}).
-
-Finally, because $P(\Theta_{5,3},z) = z \sum_{j=0}^{13} (-1)^{13-j} a_j z^j$ has integer coefficients, the Newton power sums $p_m := \sum_{j=1}^{13} r_j^m$ of the $13$ nonzero chromatic roots ($p_0=13$) are exact integers computed via Newton's identities $p_m = -\sum_{i=1}^{13} (-1)^i a_{13-i} p_{m-i}$ (for $m>13$) and $p_m = -m(-1)^m a_{13-m} - \sum_{i=1}^{m-1}(-1)^i a_{13-i} p_{m-i}$ (for $1\le m\le 13$). Including the root $r_{14}=0$ (which contributes $e^0=1$) and expanding $\mathcal{E}_{\Theta_{5,3}}(3) = 1 + \sum_{m=0}^{\infty}\frac{(-3)^m}{m!}p_m$ up to $M=34$ gives
+Taking logarithms and differentiating $k\ge 1$ times using $\frac{d^k}{dx^k}(\ln(1-x)-\ln(-x)) = (k-1)!\bigl((-x)^{-k}-(1-x)^{-k}\bigr)$ yields \eqref{eq:bridge-fk}. Equivalently, the multiset of chromatic roots of $G^{(m)}$ consists of one copy of $r=0$, $(m-1)$ copies of $r=1$, and $m$ copies of the nonzero roots of $G$, giving \eqref{eq:bridge-trace}:
 \[
-\mathcal{E}_{\Theta_{5,3}}(3) = 1 + \sum_{m=0}^{34} \frac{(-3)^m}{m!} p_m + R_{34},
+\mathcal{E}_{G^{(m)}}(\tau) = 1 + (m-1)e^{-\tau} + m\sum_{r_j\neq 0} e^{-\tau r_j} = (1 - e^{-\tau}) + m\,\widetilde{\mathcal{E}}_G(\tau).
 \]
-where $|r_j|<3$ implies $|p_m|\le 13\cdot 3^m$, so the tail satisfies
-\[
-|R_{34}| \;\le\; \sum_{m=35}^{\infty} \frac{13\cdot 9^m}{m!}
-\;\le\; \frac{13\cdot 9^{35}}{35!} \cdot \frac{36}{36-9}
-\;<\; \frac{1}{1000}.
-\]
-Exact cleared-denominator integer arithmetic in Lean~4.16.0 certifies $1 + \sum_{m=0}^{34}\frac{(-3)^m}{m!}p_m + |R_{34}| < -\frac{1}{10}$, proving $\mathcal{E}_{\Theta_{5,3}}(3) < -\frac{1}{10} < 0$. By part (a), $f_{\Theta_{5,3}}^{(k)}(-k/3)>0$ for every sufficiently large $k$.
 
-(c) Since $\Delta(\Theta_{5,3})=3$, the ray $x=-k/3$ equals $x=-\frac{1}{9}\Delta(\Theta_{5,3})k$. Because $f_{\Theta_{5,3}}^{(k)}(-\frac{1}{9}\Delta k)>0$ for all sufficiently large $k$, any universal constant $c_{\mathrm{opt}}$ in Ning--Yang's threshold $x\le -c_{\mathrm{opt}}\Delta k$ must satisfy $c_{\mathrm{opt}} > \frac{1}{9}$.
+(a) Let $G=C_s$ ($s\ge 10$; every vertex has degree $2\le 3-1$, so $C_s^{(m)}$ is outerplanar, subcubic with $\Delta=3$, and bipartite for even $s$). Since $P(C_s,x)=(x-1)^s+(-1)^s(x-1)$, we have
+\[
+\frac{Q_{C_s}(t)}{t} = \frac{(t+1)^s - (t+1)}{t} = (s-1) + \binom{s}{2} t + \binom{s}{3} t^2 + O(t^3).
+\]
+Its reduced log-chromatic function $\tilde{f}_{C_s}(x):=f_{C_s}(x)-\ln(-x)+\ln(1-x)=\ln(Q_{C_s}(-x)/(-x))+\ln(1-x)$ is analytic at $x=0$, with second derivative at $x=0$ equal to
+\[
+\tilde{f}_{C_s}''(0)
+= \frac{2\binom{s}{3}(s-1)-\binom{s}{2}^2}{(s-1)^2} - 1
+= \frac{\frac{1}{3}s(s-1)^2(s-2) - \frac{1}{4}s^2(s-1)^2}{(s-1)^2} - 1
+= \frac{s^2 - 8s - 12}{12} \;>\; 0
+\]
+for every integer $s\ge 10$ (certified universally in Lean~4). By continuity, there exists $x_0<0$ with $\tilde{f}_{C_s}''(x_0)>0$. By \eqref{eq:bridge-fk}, $f_{C_s^{(m)}}''(x_0) = m\tilde{f}_{C_s}''(x_0) - ((-x_0)^{-2}-(1-x_0)^{-2}) > 0$ for all sufficiently large $m$. For the unboundedness claim, by Theorem~\ref{thm:asymp} there exists a subcubic planar graph $G=\Theta_{s,3}$ ($s\ge 3$) and $x_0<0$ with $f_G^{(k)}(x_0)>0$; since $(-x_0)^{-k}-(1-x_0)^{-k}>0$, \eqref{eq:bridge-fk} gives $f_{G^{(m)}}^{(k)}(x_0) > m f_G^{(k)}(x_0) \to +\infty$ as $m\to\infty$.
+
+(b) Whenever a graph $G$ (with two vertices of degree $\le\Delta-1$) satisfies $\widetilde{\mathcal{E}}_G(\tau_0) < 0$ at some $\tau_0 > 0$, \eqref{eq:bridge-trace} gives $\mathcal{E}_{G^{(m)}}(\tau_0) < 0$ for all $m > (1-e^{-\tau_0})/(-\widetilde{\mathcal{E}}_G(\tau_0))$. By Theorem~\ref{thm:exptrace}(a), $f_{G^{(m)}}^{(k)}(-k/\tau_0) > 0$ for all sufficiently large $k$, forcing $c_{\mathrm{opt}} > \frac{1}{\Delta\tau_0}$.
+\begin{itemize}
+\item For the $8$-vertex planar series-parallel graph $\Theta_{3,3}$ ($\Delta=3$, six degree-$2$ vertices), $Q_{\Theta_{3,3}}(t)/t = t^7+9t^6+36t^5+84t^4+126t^3+123t^2+72t+19$. Exact Routh--Hurwitz and Schur--Cohn certificates in Lean~4 confirm all $7$ nonzero roots lie in $\{\RePart(r)>0\}\cap\{|r|<3\}$. Expanding $\widetilde{\mathcal{E}}_G(\tau) = \sum_{m=0}^\infty \frac{(-\tau)^m}{m!}(1+p_m)$ at $\tau=\frac{11}{6}$ up to $M=26$ (where $|1+p_m|\le 8\cdot 3^m$ and $|\tau|\cdot 3 = \frac{11}{2} < 27$) certifies $\widetilde{\mathcal{E}}_{\Theta_{3,3}}(\frac{11}{6}) < -\frac{1}{250} < 0$, proving $c_{\mathrm{opt}}^{\mathrm{planar}} > \frac{1}{3\cdot (11/6)} = \frac{2}{11}$.
+\item For the $10$-vertex Petersen graph minus one edge $P_{10}-e$ ($\Delta=3$, girth~$5$, two degree-$2$ vertices $4$ and $9$), exact deletion-contraction (formally verified directly from its $14$ edges in Lean~4) yields
+\[
+\frac{Q_{P_{10}-e}(t)}{t} = t^9 + 14t^8 + 91t^7 + 364t^6 + 993t^5 + 1916t^4 + 2603t^3 + 2382t^2 + 1316t + 328.
+\]
+Exact Routh--Hurwitz and Schur--Cohn certificates confirm all $9$ nonzero roots lie in $\{\RePart(r)>0\}\cap\{|r|<3\}$ (numerically $\min\RePart(r_j)\approx 0.7913$, $\max|r_j|\approx 2.3807$). Expanding $\widetilde{\mathcal{E}}_{P_{10}-e}(\frac{29}{20})$ up to $M=24$ (where $|\tau|\cdot 3 = \frac{87}{20} = 4.35$) certifies $\widetilde{\mathcal{E}}_{P_{10}-e}(\frac{29}{20}) < -\frac{1}{200} < 0$, proving $c_{\mathrm{opt}} > \frac{1}{3\cdot (29/20)} = \frac{20}{87}$. \qedhere
+\end{itemize}
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:scaling}]
-(a) For every $\Delta\ge 3$, consider the limiting function $W_\infty(z)=\frac{z(e^z+\Delta-1)}{e^z-1}$ from the proof of Theorem~\ref{thm:asymp}, which has a simple zero at $z_* = \ln(\Delta-1)+i\pi$ with $\RePart(z_*)=\ln(\Delta-1)>0$. Since $W_s\to W_\infty$ uniformly on compact subsets of $\C\setminus 2\pi i\Z$, Hurwitz's theorem guarantees that for all sufficiently large even integers $s$, $W_s$ has a root $z_s\to z_*$, whence $P(\Theta_{s,\Delta},x)$ has a chromatic root $r_s=-z_s/s$ with $\RePart(r_s)<0$ (cf.\ also \cite{BH99,Sok04}; explicitly, already at $\Delta=3$ and $s=8$, the $23$-vertex planar bipartite graph $\Theta_{8,3}$ has a root $r_*\approx -0.001625+0.446124i$ and violates \eqref{eq:dong-conj} at $k=5, x=-1$). Applying Theorem~\ref{thm:pringsheim} to $\Theta_{s,\Delta}$ yields violations at every $x_0 < \min(-C, |r_s|^2/(2\RePart(r_s)))$ for infinitely many $k$.
+(a) For every $\Delta\ge 3$, $W_\infty(z)=\frac{z(e^z+\Delta-1)}{e^z-1}$ has a simple zero at $z_* = \ln(\Delta-1)+i\pi$ with $\RePart(z_*)>0$. By Hurwitz's theorem, for all sufficiently large even $s$, $P(\Theta_{s,\Delta},x)$ has a chromatic root $r_s=-z_s/s$ with $\RePart(r_s)<0$. Applying Theorem~\ref{thm:pringsheim} yields violations at every $x_0 < \min(-C, |r_s|^2/(2\RePart(r_s)))$ for infinitely many $k$.
 
-(b) For every root $r_j$ of $P(G,z)$, $|r_j|\le R(G)$. Whenever $x < -R(G)/\sin(\frac{\pi}{2k})$ ($k\ge 2$), the closed disk $\overline{D}(0,R(G))$ subtends at $x<0$ the half-angle $\arcsin(R(G)/|x|) < \frac{\pi}{2k}$. Hence every root satisfies $|\arg(r_j-x)| \le \arcsin(R(G)/|x|) < \frac{\pi}{2k}$, so $\cos(k\arg(r_j-x)) > 0$ for every $j=1,\dots,n$. Taking real parts in \eqref{eq:root-sum} yields $f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^n |r_j-x|^{-k}\cos(k\arg(r_j-x)) < 0$. By Jordan's inequality $\sin\theta \ge \frac{2}{\pi}\theta$ on $[0,\frac{\pi}{2}]$, we have $\sin(\frac{\pi}{2k}) \ge \frac{1}{k}$, so $x < -R(G)\,k$ suffices for all $k\ge 2$ (with asymptotic threshold $-\frac{2}{\pi}R(G)\,k$ as $k\to\infty$).
+(b) Suppose every chromatic root $r_j$ satisfies $|r_j-a|\le\rho$ ($a\ge 0$). For any $x < a - \rho/\sin(\frac{\pi}{2k})$ ($k\ge 2$), the disk $\overline{D}(a,\rho)$ subtends at $x<a$ the half-angle $\arcsin(\rho/(a-x)) < \frac{\pi}{2k}$. Hence every root satisfies $|\arg(r_j-x)| < \frac{\pi}{2k}$, so $\cos(k\arg(r_j-x))>0$ for all $j=1,\dots,n$. Taking real parts in \eqref{eq:root-sum} yields $f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^n |r_j-x|^{-k}\cos(k\arg(r_j-x)) < 0$. By Jordan's inequality $\sin(\frac{\pi}{2k})\ge\frac{1}{k}$, $x<a-\rho k$ suffices for all $k\ge 2$ (asymptotically $a-\frac{2}{\pi}\rho k$). Applying this with $a=0$ and Fern\'andez--Procacci's bound $R(G)\le 6.9077\,\Delta$ \cite{FP08} gives $x<-6.9077\,\Delta k$ (asymptotically $-4.40\,\Delta k$).
 \end{proof}
 
 \section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
 
-We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}; all $18$ audited theorems are constructive with zero \texttt{Classical.choice}) certifying:
+We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}; all $23$ audited theorems are constructive with zero \texttt{Classical.choice}) certifying:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item \emph{Exact polynomial identities for $\Theta_{s,p}$} (Lemma~\ref{lem:theta-formula}): over any commutative ring $R$, inductive proof of $t\cdot\tilde{b}_s(t) = (t+1)^s - 1$ and $t\cdot\tilde{a}_s(t) = (t+1)^s - (t+1)$.
-\item \emph{Exact cleared-denominator log-derivative numerator identities} (Theorem~\ref{thm:explicit}): formal verification of the exact algebraic recurrence expressing $L_1, L_2, L_3, L_4$ in terms of $q_0,\dots,q_5$, and zero-axiom kernel proofs (\texttt{decide}) of all seven explicit counterexamples in Table~\ref{tab:ce} ($k=2$ on $\Theta_{19,4}$, $\Theta_{16,5}$, $\Theta_{14,6}$, and subcubic $\Theta_{35,3}$; $k=3$ on $\Theta_{8,5}$; $k=4$ on $\Theta_{7,4}$; and $k=5$ at integer $x=-1$ on subcubic $\Theta_{8,3}$).
-\item \emph{Ordered-field Pringsheim geometry and asymptotic profile certificate} (Theorems~\ref{thm:asymp} and \ref{thm:pringsheim}): over any ordered field $R$, formal proof of the disk-halfplane equivalence $(\alpha-x_0)^2+\beta^2 < (-x_0)^2 \iff x_0 < (\alpha^2+\beta^2)/(2\alpha)$ (for $\alpha<0$), the nonnegative-real-part dominance inequality $(-x_0)^2 < (\alpha-x_0)^2+\beta^2$ (for $\alpha\ge 0$, $(\alpha,\beta)\neq(0,0)$, $x_0<0$), and the zero-axiom rational certificate proving $g_3''(2)>0$.
-\item \emph{Zero-axiom Routh--Hurwitz, Schur--Cohn, and Chromatic Exponential Trace certificates} (Theorem~\ref{thm:exptrace}): four zero-axiom kernel proofs (\texttt{decide}) certifying \texttt{theta53\_routh\_hurwitz\_stable}, \texttt{theta44\_routh\_hurwitz\_stable} (all $13$ nonzero chromatic roots strictly in $\{\RePart(r)>0\}$), \texttt{theta53\_schur\_cohn\_radius\_lt\_3} ($|r_j|<3$ for all roots of $\Theta_{5,3}$), and \texttt{theta53\_exp\_trace\_neg\_at\_3} ($\mathcal{E}_{\Theta_{5,3}}(3)<-\frac{1}{10}<0$ via exact Newton power sums through $M=34$ and rigorous tail bound), proving $c_{\mathrm{opt}}>\frac{1}{9}$.
+\item \emph{Exact polynomial identities for $\Theta_{s,p}$} (Lemma~\ref{lem:theta-formula}): over any commutative ring, inductive proofs of $t\cdot\tilde{b}_s(t) = (t+1)^s - 1$ and $t\cdot\tilde{a}_s(t) = (t+1)^s - (t+1)$.
+\item \emph{Exact cleared-denominator log-derivative counterexamples} (Theorem~\ref{thm:explicit}): zero-axiom kernel proofs (\texttt{decide}) of all seven counterexamples in Table~\ref{tab:ce} ($k=2$ on $\Theta_{19,4}$, $\Theta_{16,5}$, $\Theta_{14,6}$, subcubic $\Theta_{35,3}$; $k=3$ on $\Theta_{8,5}$; $k=4$ on $\Theta_{7,4}$; and $k=5$ at integer $x=-1$ on $\Theta_{8,3}$), plus Stanley's sanity check on $C_4, C_6$ and the rational certificate for $g_3''(2)>0$.
+\item \emph{Ordered-field Pringsheim geometry} (Theorem~\ref{thm:pringsheim}): over any ordered field, formal proofs of the disk--half-plane equivalence $(\alpha-x_0)^2+\beta^2 < (-x_0)^2 \iff x_0 < (\alpha^2+\beta^2)/(2\alpha)$ ($\alpha<0$) and the nonnegative-real-part dominance inequality $(-x_0)^2 < (\alpha-x_0)^2+\beta^2$ ($\alpha\ge 0$).
+\item \emph{Zero-axiom two-regime separation and Bridge-Chain Amplification certificates} (Theorems~\ref{thm:exptrace} and \ref{thm:bridge}):
+  \begin{itemize}
+  \item \texttt{theta53\_routh\_hurwitz\_stable}, \texttt{theta44\_routh\_hurwitz\_stable},\\ \texttt{theta53\_schur\_cohn\_radius\_lt\_3}, and \texttt{theta53\_exp\_trace\_neg\_at\_3} ($\mathcal{E}_{\Theta_{5,3}}(3)<-\frac{1}{10}$);
+  \item \texttt{petersen\_minus\_edge\_chrom\_poly\_exact} (verifying $\Delta=3$, degree-$2$ attachment vertices, and $P(P_{10}-e,x)$ directly from its $14$ edges via deletion-contraction),\\ \texttt{petersen\_minus\_edge\_hurwitz\_and\_radius\_lt\_3}, and\\ \texttt{petersen\_minus\_edge\_reduced\_trace\_neg\_29\_20} ($\widetilde{\mathcal{E}}_{P_{10}-e}(\frac{29}{20})<-\frac{1}{200}$, proving $c_{\mathrm{opt}}>\frac{20}{87}$);
+  \item \texttt{theta33\_planar\_bridge\_chain\_cert} (Routh--Hurwitz, Schur--Cohn, and $\widetilde{\mathcal{E}}_{\Theta_{3,3}}(\frac{11}{6})<-\frac{1}{250}$, proving $c_{\mathrm{opt}}^{\mathrm{planar}}>\frac{2}{11}$);
+  \item \texttt{cycle\_bridge\_chain\_k2\_all\_s\_ge\_10} (universal constructive proof for all $s\ge 10$ of the outerplanar $C_s$ bridge-chain $k=2$ disproof inequality).
+  \end{itemize}
 \end{enumerate}
+
+\section{Concluding Remarks and Open Problems}\label{sec:open}
+
+The results of this paper completely resolve the Dong--Ge--Gong--Ning--Ouyang--Tay conjecture in the negative while pinning down the exact analytic mechanisms behind both its failure and its linear-ray validity. Four natural open problems remain:
+
+\begin{problem}[Exact universal linear-ray constant $c_{\mathrm{opt}}$]
+Combining Ning--Yang's upper bound \cite{NY26} with Theorem~\ref{thm:bridge}(b) places the optimal universal constant in the window
+\[
+0.22988 \;<\; \frac{20}{87} \;<\; c_{\mathrm{opt}} \;\le\; 3.01.
+\]
+What is the exact value of $c_{\mathrm{opt}}$? In particular, can bridge-chains of high-girth cubic graphs minus an edge (such as the Heawood graph or larger cages) push $c_{\mathrm{opt}}$ substantially higher, or does $c_{\mathrm{opt}}$ grow only by a small factor?
+\end{problem}
+
+\begin{problem}[Minimum-order counterexample to log-concavity ($k=2$)]
+Our smallest explicit $k=2$ counterexample is the $74$-vertex planar graph $\Theta_{19,4}$. What is the minimum number of vertices of a simple graph $G$ for which $(-1)^n P(G,x)$ fails to be log-concave on $(-\infty,0)$?
+\end{problem}
+
+\begin{problem}[Characterization of exponential-trace negativity]
+Which graphs $G$ satisfy $\inf_{\tau>0}\mathcal{E}_G(\tau) < 0$ (respectively, $\inf_{\tau>0}\widetilde{\mathcal{E}}_G(\tau)<0$)? By Theorem~\ref{thm:bridge}, every cycle $C_s$ with $s\ge 6$ satisfies $\inf_{\tau>0}\widetilde{\mathcal{E}}_{C_s}(\tau)<0$ while $C_4$ and $C_5$ satisfy $\widetilde{\mathcal{E}}_{C_s}(\tau)>0$ for all $\tau>0$ (yet $C_5$ already has $\inf_{\tau>0}(\mathcal{E}_{C_5}(\tau)-1)<0$ via vertex-chains). Does every non-chordal graph of sufficiently large girth fail $\widetilde{\mathcal{E}}_G(\tau)>0$?
+\end{problem}
+
+\begin{problem}[Restricted graph classes satisfying \eqref{eq:dong-conj}]
+Chordal graphs satisfy \eqref{eq:dong-conj} trivially (all roots are integers), whereas Theorem~\ref{thm:bridge}(a) rules out outerplanar, bipartite, subcubic, and even Hurwitz-stable graphs. Which natural hereditary graph classes beyond chordal graphs---such as interval/cograph generalizations or $K_4$-free graphs with bounded cycle length---satisfy $f_G^{(k)}(x)<0$ for all $k\ge 2$ and $x<0$?
+\end{problem}
 
 \begin{thebibliography}{99}
 
@@ -362,6 +358,11 @@ Discrete Math.\ \textbf{242} (2002), 17--30.
 F.~Dong, J.~Ge, H.~Gong, B.~Ning, Z.~Ouyang, and E.~G.~Tay,
 \emph{Proving a conjecture on chromatic polynomials by counting the number of acyclic orientations},
 J.\ Graph Theory \textbf{96} (2021), 343--360.
+
+\bibitem{FP08}
+R.~Fern\'andez and A.~Procacci,
+\emph{Regions without complex zeros for chromatic polynomials on graphs with bounded degree},
+Combin.\ Probab.\ Comput.\ \textbf{17} (2008), 225--238.
 
 \bibitem{Huh12}
 J.~Huh,
