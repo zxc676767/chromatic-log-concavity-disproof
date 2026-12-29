@@ -1,0 +1,334 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1.05in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\title[Disproof of the Chromatic Log-Derivative Conjecture]{%
+Disproof of the Chromatic Log-Derivative Conjecture of Dong--Ge--Gong--Ning--Ouyang--Tay and Exact Half-Plane Characterization}
+
+\author{Research Manuscript}
+\date{December 29, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $P(G,x)$ be the chromatic polynomial of a simple graph $G$ on $n$ vertices with maximum degree $\Delta$. In 2021, Dong, Ge, Gong, Ning, Ouyang, and Tay (\emph{J.\ Graph Theory} \textbf{96}, 343--359) conjectured that for every graph $G$, every integer $k\ge 2$, and every negative real $x\in(-\infty,0)$,
+\[
+\frac{d^k}{dx^k}\Bigl(\ln\bigl[(-1)^n P(G,x)\bigr]\Bigr) \;<\; 0,
+\]
+a conjecture recently proved in restricted regimes $x\le -10\Delta k$ (Yang, 2026) and $x\le -3.01\Delta k$ (Ning--Yang, 2026).
+
+We completely refute this conjecture for \emph{every} derivative order $k\ge 2$---including $k=2$, showing that $(-1)^n P(G,x)$ need not even be log-concave on $(-\infty,0)$---already within the class of \emph{subcubic ($\Delta=3$), planar, $2$-connected, bipartite, series-parallel} generalized theta graphs $\Theta_{s,p}$. First, we prove that as $s\to\infty$ with $x=-c/s$, the rescaled log-chromatic polynomial converges in $C^\infty((0,\infty))$ to $g_p(c)=(2-p)\ln c+(p-1)\ln(e^c-1)+\ln(e^c+p-1)$, whose $k$-th derivative satisfies $(-1)^k g_p^{(k)}(c)=\frac{(p-2)(k-1)!}{c^k}+O_k(e^{-c})>0$ for every $k\ge 2$ and every $p\ge 3$. Second, we exhibit explicit small counterexamples for $k=2$ ($\Theta_{19,4}$ on $74$ vertices at $x=-\frac{3}{20}$, bipartite $\Theta_{16,5}$ on $77$ vertices at $x=-\frac{1}{6}$, and subcubic $\Theta_{35,3}$ on $104$ vertices at $x=-\frac{2}{25}$), $k=3$ ($\Theta_{8,5}$, $n=37$), $k=4$ ($\Theta_{7,4}$, $n=26$), and $k=5$ at the integer point $x=-1$ ($\Theta_{8,3}$, $n=23$, $\Delta=3$). Third, via Pringsheim's theorem we establish an exact half-plane characterization: eventual negativity ($\forall x<0\ \exists K(x)\ \forall k\ge K(x),\ f_G^{(k)}(x)<0$) holds if and only if every chromatic root $r$ of $G$ satisfies $\RePart(r)\ge 0$. Consequently, every graph with a chromatic root in $\{\RePart(z)<0\}$ fails the conjecture for infinitely many $k$ at \emph{every} point of an open ray $(-\infty,x_*)$, proving that the linear $k$-factor in Ning--Yang's threshold $x\le -c\Delta k$ is unavoidable. All finite counterexamples and algebraic identities are formally verified in a zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project.
+\end{abstract}
+
+\subjclass[2010]{Primary 05C31; Secondary 05C15, 30C15, 26A51}
+\keywords{Chromatic polynomial, log-concavity, higher-order derivatives, generalized theta graphs, Pringsheim's theorem, chromatic roots, formal verification}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $G=(V,E)$ be a simple graph on $n=|V|\ge 1$ vertices with maximum degree $\Delta=\Delta(G)$, and let $P(G,x)$ denote its chromatic polynomial. Since $P(G,x)=\sum_{j=0}^{n} (-1)^{n-j} a_j x^j$ has strictly alternating signs (with $a_j\ge 0$ and $a_n=1$, and $a_j>0$ for all $c(G)\le j\le n$ where $c(G)$ is the number of connected components), the function
+\[
+Q_G(t) := (-1)^n P(G,-t) = \sum_{j=c(G)}^{n} a_j t^j
+\]
+is strictly positive for all $t>0$, with $Q_G(1)$ counting the acyclic orientations of $G$ by Stanley's theorem \cite{Sta73}. By Huh's celebrated resolution of Read's conjecture \cite{Huh12}, the coefficient sequence $(a_j)$ is log-concave ($a_j^2\ge a_{j-1}a_{j+1}$).
+
+In 2021, Dong, Ge, Gong, Ning, Ouyang, and Tay \cite{DGGNOT21} investigated the analytic convexity properties of $f_G(x):=\ln[(-1)^n P(G,x)] = \ln Q_G(-x)$ on the negative half-line $(-\infty,0)$ and formulated the following conjecture.
+
+\medskip
+\noindent\textbf{Conjecture (Dong--Ge--Gong--Ning--Ouyang--Tay \cite{DGGNOT21}).}
+\emph{For every graph $G$ of order $n$, every integer $k\ge 2$, and every real number $x\in(-\infty,0)$,}
+\begin{equation}\label{eq:dong-conj}
+f_G^{(k)}(x) = \frac{d^k}{dx^k}\Bigl(\ln\bigl[(-1)^n P(G,x)\bigr]\Bigr) \;<\; 0.
+\end{equation}
+\medskip
+
+Equivalently, setting $t=-x>0$, \eqref{eq:dong-conj} asserts that $(-1)^k (\ln Q_G)^{(k)}(t) < 0$ for all $t>0$ and all $k\ge 2$; in particular, the base case $k=2$ asserts that $Q_G(t)=(-1)^n P(G,-t)$ is strictly log-concave on $(0,\infty)$, i.e., $Q_G''(t)Q_G(t) < Q_G'(t)^2$ for all $t>0$. Observe that when $P(G,z)=\prod_{j=1}^n(z-r_j)$ has only real nonnegative roots (for example, for every chordal graph),
+\begin{equation}\label{eq:root-sum}
+f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^{n}\frac{1}{(r_j-x)^k} \;<\; 0
+\end{equation}
+holds trivially for every $k\ge 2$ and every $x<0$. Very recently, substantial effort has been devoted to proving \eqref{eq:dong-conj} for general graphs in restricted negative domains: Yang \cite{Yan26} established \eqref{eq:dong-conj} for all $k\ge 2$ when $x\le -10\Delta k$, and Ning and Yang \cite{NY26} sharpened this range to $x\le -3.01\Delta k$.
+
+\subsection{Main results}
+
+In this paper, we show that Conjecture~\eqref{eq:dong-conj} is \emph{false for every single derivative order $k\ge 2$}---including log-concavity ($k=2$) itself---even for \emph{subcubic ($\Delta=3$), planar, $2$-connected, bipartite, series-parallel} graphs. Our counterexamples are the generalized theta graphs $\Theta_{s,p}$ consisting of two terminal vertices $u,v$ joined by $p$ internally disjoint paths of length $s$ (having $n=p(s-1)+2$ vertices, $ps$ edges, maximum degree $\Delta=p$ for $p\ge 2$, and being planar, $2$-connected, series-parallel, and bipartite whenever $s$ is even).
+
+\begin{theorem}[Universal Asymptotic Disproof for All $k\ge 2$ and All $p\ge 3$]\label{thm:asymp}
+Fix any integer $p\ge 3$, and define on $(0,\infty)$ the smooth limiting profile
+\begin{equation}\label{eq:gp}
+g_p(c) := (2-p)\ln c + (p-1)\ln(e^c-1) + \ln(e^c+p-1).
+\end{equation}
+Then for every integer $k\ge 2$ and every $c>0$,
+\begin{equation}\label{eq:asymp-lim}
+\lim_{s\to\infty} \frac{1}{s^k}\, f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right)
+\;=\; (-1)^k g_p^{(k)}(c)
+\;=\; \frac{(p-2)(k-1)!}{c^k} + R_{p,k}(c),
+\end{equation}
+where $|R_{p,k}(c)|=O_{p,k}(e^{-c})$ as $c\to\infty$. In particular, for every integer $p\ge 3$ and every integer $k\ge 2$, there exists $c_0(p,k)>0$ such that for every $c\ge c_0(p,k)$ and all sufficiently large $s$,
+\[
+f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right) \;>\; 0.
+\]
+Specifically, for $k=2$ and $p=3$ (subcubic planar graphs), $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} \approx +0.0558 > 0$, whence $\Theta_{s,3}$ violates log-concavity ($k=2$) at $x=-2/s$ for all sufficiently large $s$.
+\end{theorem}
+
+\begin{theorem}[Explicit Small Counterexamples for $k=2,3,4,5$]\label{thm:explicit}
+Conjecture~\eqref{eq:dong-conj} fails explicitly on the planar, $2$-connected, series-parallel graphs listed in Table~\ref{tab:ce}; in every case, $f_G^{(k)}(x_0)>0$ is certified by exact cleared-denominator integer arithmetic in Lean~4.16.0.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit planar, $2$-connected, series-parallel counterexamples $\Theta_{s,p}$ to \eqref{eq:dong-conj} for $k=2,3,4,5$, all formally certified in Lean~4.16.0.}\label{tab:ce}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Order $k$ & Graph $\Theta_{s,p}$ & Vertices $n$ & $\Delta$ & Bipartite & Test point $x_0$ & $f_G^{(k)}(x_0)/(k-1)!$ \\
+\midrule
+$k=2$ & $\Theta_{19,4}$ & $74$ & $4$ & No & $-3/20$ & $+1.0845 > 0$ \\
+$k=2$ & $\Theta_{16,5}$ & $77$ & $5$ & Yes & $-1/6$ & $+2.6713 > 0$ \\
+$k=2$ & $\Theta_{14,6}$ & $80$ & $6$ & Yes & $-1/5$ & $+2.1376 > 0$ \\
+$k=2$ & $\Theta_{35,3}$ & $104$ & $3$ & No & $-2/25$ & $+9.7139 > 0$ \\
+$k=3$ & $\Theta_{8,5}$ & $37$ & $5$ & Yes & $-1/2$ & $+1.4069 > 0$ \\
+$k=4$ & $\Theta_{7,4}$ & $26$ & $4$ & No & $-4/5$ & $+0.4411 > 0$ \\
+$k=5$ & $\Theta_{8,3}$ & $23$ & $3$ & Yes & $-1$ (integer) & $+0.0874 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact Half-Plane Characterization via Pringsheim's Theorem]\label{thm:pringsheim}
+Let $G$ be any finite graph of order $n\ge 1$. The following two conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $x<0$, there exists an integer $K(x)\ge 2$ such that $f_G^{(k)}(x)<0$ for all $k\ge K(x)$.
+\item Every chromatic root $r\in\C$ of $P(G,z)$ satisfies $\RePart(r)\ge 0$.
+\end{enumerate}
+More precisely, if $P(G,z)$ has a root $r_*=\alpha+i\beta$ with $\alpha=\RePart(r_*)<0$, then at \emph{every} point $x_0$ in the unbounded open ray
+\[
+x_0 \in \left(-\infty,\;\frac{\alpha^2+\beta^2}{2\alpha}\right),
+\]
+there exist \emph{infinitely many} integers $k\ge 2$ for which $f_G^{(k)}(x_0) > 0$.
+\end{theorem}
+
+\begin{corollary}[Unavoidability of Linear $k$-Scaling and Root-Modulus Threshold]\label{cor:scaling}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\Delta\ge 3$ and every constant $C>0$, there exists a planar bipartite graph $G$ with $\Delta(G)=\Delta$, a point $x_0<-C$, and infinitely many $k\ge 2$ such that $f_G^{(k)}(x_0)>0$. Thus no $k$-independent negative threshold $x\le -C(\Delta)$ can suffice in \eqref{eq:dong-conj}, and the dependence on $k$ in \cite{Yan26,NY26} is structurally unavoidable.
+\item Conversely, if $R(G):=\max\{|r|:P(G,r)=0\}$, then $f_G^{(k)}(x)<0$ holds for every $k\ge 2$ and every
+\[
+x \;<\; -\frac{R(G)}{\sin(\pi/(2k))} \quad\text{(in particular, } x < -R(G)\,k\text{)}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\section{Chromatic Polynomials of Generalized Theta Graphs}\label{sec:theta}
+
+\begin{lemma}[Exact Chromatic Formula for $\Theta_{s,p}$]\label{lem:theta-formula}
+For all integers $s\ge 2$ and $p\ge 1$, the generalized theta graph $\Theta_{s,p}$ has $n=p(s-1)+2$ vertices and chromatic polynomial
+\begin{equation}\label{eq:theta-P}
+P(\Theta_{s,p},x) = x\,A_s(x)^p + x(x-1)\,B_s(x)^p,
+\end{equation}
+where $A_s(x):=\frac{(x-1)^s+(-1)^s(x-1)}{x}$ and $B_s(x):=\frac{(x-1)^s-(-1)^s}{x}$ are monic polynomials of degree $s-1$. Substituting $x=-t$ ($t>0$) yields
+\begin{equation}\label{eq:theta-Q}
+Q_{s,p}(t) := (-1)^n P(\Theta_{s,p},-t) = t(t+1)\,\tilde{b}_s(t)^p - t\,\tilde{a}_s(t)^p,
+\end{equation}
+where
+\begin{equation}\label{eq:ab-tilde}
+\tilde{b}_s(t) := \frac{(t+1)^s - 1}{t} = \sum_{j=0}^{s-1} (t+1)^j,
+\qquad
+\tilde{a}_s(t) := \frac{(t+1)^s - (t+1)}{t} = \sum_{j=1}^{s-1} (t+1)^j = \tilde{b}_s(t) - 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This classical formula (cf.\ \cite{BH99,Sok04}) follows directly from conditioning on whether the two terminal vertices $u,v$ receive the same color or distinct colors in a proper $x$-coloring. If $c(u)=c(v)$ ($x$ choices), each of the $p$ internally disjoint $u$--$v$ paths of length $s$ can be properly colored independently in $P(C_s,x)/x = A_s(x)$ ways. If $c(u)\neq c(v)$ ($x(x-1)$ choices), each path corresponds to a proper coloring of $C_{s+1}$ with fixed distinct colors on an edge, giving $P(C_{s+1},x)/(x(x-1)) = B_s(x)$ ways. This proves \eqref{eq:theta-P}.
+
+At $x=-t$, we have $x-1=-(t+1)$, whence
+\[
+A_s(-t) = \frac{(-1)^s(t+1)^s - (-1)^s(t+1)}{-t} = (-1)^{s-1}\tilde{a}_s(t),
+\qquad
+B_s(-t) = \frac{(-1)^s(t+1)^s - (-1)^s}{-t} = (-1)^{s-1}\tilde{b}_s(t).
+\]
+Since $n=p(s-1)+2$, $(-1)^n = (-1)^{p(s-1)}$ cancels the factor $(-1)^{p(s-1)}$ from $A_s(-t)^p$ and $B_s(-t)^p$, giving
+\[
+Q_{s,p}(t) = (-t)\tilde{a}_s(t)^p + (-t)(-t-1)\tilde{b}_s(t)^p = t(t+1)\tilde{b}_s(t)^p - t\tilde{a}_s(t)^p,
+\]
+and the polynomial sums in \eqref{eq:ab-tilde} follow from the geometric identity $(u^s-1)/(u-1)=\sum_{j=0}^{s-1}u^j$ at $u=t+1$.
+\end{proof}
+
+\section{Proofs of the Main Theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymp}]
+Fix an integer $p\ge 3$. For any $c>0$ and $s\ge 2$, substitute $t=c/s$ into \eqref{eq:theta-Q}. Using $\tilde{a}_s(t)=\tilde{b}_s(t)-1$, we factor out $\tilde{b}_s(t)^p$:
+\[
+Q_{s,p}\!\left(\frac{c}{s}\right)
+= \frac{c}{s}\,\tilde{b}_s\!\left(\frac{c}{s}\right)^{\!p}
+\left[\left(1+\frac{c}{s}\right) - \left(1 - \frac{1}{\tilde{b}_s(c/s)}\right)^{\!p}\right].
+\]
+Set $u_s(c) := \frac{1}{s}\tilde{b}_s(c/s) = \frac{(1+c/s)^s - 1}{c}$. On every compact subset $K\subset(0,\infty)$---and in fact on every compact subset of the open right half-plane $\{\RePart(z)>0\}$ avoiding the zeros of $(e^z-1)/z$---the holomorphic functions $u_s(z) = \frac{(1+z/s)^s - 1}{z}$ converge uniformly as $s\to\infty$ to $u_\infty(z) := \frac{e^z - 1}{z}$, which is nonvanishing on $(0,\infty)$.
+
+Similarly, define the holomorphic functions
+\[
+W_s(z) := s\left[\left(1+\frac{z}{s}\right) - \left(1 - \frac{1}{s\,u_s(z)}\right)^{\!p}\right]
+= z + \frac{p}{u_s(z)} - \sum_{j=2}^{p}\binom{p}{j}\frac{(-1)^j}{s^{j-1} u_s(z)^j}.
+\]
+As $s\to\infty$, $W_s(z)$ converges uniformly on compact subsets of a complex neighborhood of $(0,\infty)$ to the strictly positive function
+\[
+W_\infty(z) := z + \frac{p}{u_\infty(z)} = z\left(1 + \frac{p}{e^z - 1}\right) = \frac{z(e^z + p - 1)}{e^z - 1}.
+\]
+Taking logarithms, up to the $c$-independent additive constant $(p-1)\ln s$, the functions
+\[
+G_{s,p}(z) := \ln Q_{s,p}\!\left(\frac{z}{s}\right) - (p-1)\ln s
+= \ln z + p\ln u_s(z) + \ln W_s(z)
+\]
+are holomorphic on a neighborhood of $(0,\infty)$ and converge uniformly on compact subsets of that neighborhood to
+\begin{align*}
+g_p(z) &:= \ln z + p\ln\frac{e^z - 1}{z} + \ln\frac{z(e^z + p - 1)}{e^z - 1} \\
+&= (2-p)\ln z + (p-1)\ln(e^z - 1) + \ln(e^z + p - 1).
+\end{align*}
+By Cauchy's integral formula for derivatives of uniformly convergent holomorphic sequences, $G_{s,p}^{(k)}(c)\to g_p^{(k)}(c)$ for every $k\ge 1$ and every $c>0$. Since $f_{\Theta_{s,p}}(x) = \ln Q_{s,p}(-x)$, the chain rule gives
+\[
+\frac{1}{s^k}\, f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right) = (-1)^k G_{s,p}^{(k)}(c) \;\longrightarrow\; (-1)^k g_p^{(k)}(c).
+\]
+Now compute the $k$-th derivative of \eqref{eq:gp} for $k\ge 2$:
+\[
+\ln(e^c - 1) = c + \ln(1 - e^{-c}), \qquad \ln(e^c + p - 1) = c + \ln\bigl(1 + (p-1)e^{-c}\bigr).
+\]
+The linear term $pc$ vanishes under $d^k/dc^k$ for every $k\ge 2$. For the first term,
+\[
+(-1)^k \frac{d^k}{dc^k}\bigl((2-p)\ln c\bigr)
+= (-1)^k (2-p)\frac{(-1)^{k-1}(k-1)!}{c^k}
+= \frac{(p-2)(k-1)!}{c^k}.
+\]
+Meanwhile, both $\ln(1-e^{-c}) = -\sum_{m=1}^\infty \frac{e^{-mc}}{m}$ and $\ln(1+(p-1)e^{-c}) = \sum_{m=1}^\infty \frac{(-1)^{m-1}(p-1)^m}{m}e^{-mc}$ (convergent for $e^c > p-1$) have $k$-th derivatives decaying as $O_{p,k}(e^{-c})$ as $c\to\infty$. Since $p\ge 3$ implies $p-2\ge 1 > 0$, we obtain $(-1)^k g_p^{(k)}(c) > 0$ for all sufficiently large $c$, proving \eqref{eq:asymp-lim} and the theorem. Finally, at $k=2$ and $p=3$, direct differentiation gives
+\[
+g_3''(c) = \frac{1}{c^2} - \frac{2e^c}{(e^c-1)^2} + \frac{2e^c}{(e^c+2)^2},
+\]
+and at $c=2$ (using $7.38 < e^2 < 7.40$) we have $g_3''(2) > \frac{1}{4} - \frac{2\cdot 7.40}{6.38^2} + \frac{2\cdot 7.38}{9.40^2} > +0.053 > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+For a rational test point $x_0 = -\nu/\delta$ ($\nu,\delta\in\N_{>0}$), set $t = (\nu+u)/\delta$ in \eqref{eq:theta-Q}. Multiplying by $\delta^{p(s-1)+2}$ clears all denominators and yields the exact integer polynomial
+\begin{equation}\label{eq:cleared-poly}
+\widetilde{Q}(u) := \delta^{p(s-1)+2} Q_{s,p}\!\left(\frac{\nu+u}{\delta}\right)
+= (\nu+u)\Bigl[(\nu+\delta+u)\,B(u)^p - \delta\,A(u)^p\Bigr] = \sum_{m\ge 0} q_m u^m,
+\end{equation}
+where $B(u) := \sum_{j=0}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$ and $A(u) := \sum_{j=1}^{s-1} \delta^{s-1-j}(\nu+\delta+u)^j \in \Z[u]$. Since $q_0 = \widetilde{Q}(0) > 0$ and $(\ln \widetilde{Q})'(u) = \widetilde{Q}'(u)/\widetilde{Q}(u) = \sum_{m\ge 0} L_m u^m$ satisfies
+\[
+f_{\Theta_{s,p}}^{(k)}(x_0) = (-1)^k (k-1)!\,\delta^k L_{k-1},
+\]
+clearing the positive denominator $q_0^k$ gives exact integer polynomial criteria for $f_{\Theta_{s,p}}^{(k)}(x_0) > 0$:
+\begin{align*}
+k=2:\quad & N_2 := 2q_2 q_0 - q_1^2 > 0,\\
+k=3:\quad & -N_3 := 3q_2 q_1 q_0 - 3q_3 q_0^2 - q_1^3 > 0,\\
+k=4:\quad & N_4 := 4q_4 q_0^3 - 4q_3 q_1 q_0^2 - 2q_2^2 q_0^2 + 4q_2 q_1^2 q_0 - q_1^4 > 0,\\
+k=5:\quad & -N_5 := -\bigl(5q_5 q_0^4 - 5q_4 q_1 q_0^3 - 5q_3 q_2 q_0^3 + 5q_3 q_1^2 q_0^2 + 5q_2^2 q_1 q_0^2 - 5q_2 q_1^3 q_0 + q_1^5\bigr) > 0.
+\end{align*}
+Evaluating these exact integer expressions for each entry of Table~\ref{tab:ce} (formally verified inside the Lean~4.16.0 kernel via \texttt{decide}, Section~\ref{sec:lean}) establishes $f_{\Theta_{s,p}}^{(k)}(x_0) > 0$ in every case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pringsheim}]
+Let $r_1,\dots,r_n\in\C$ be the roots of $P(G,z)$ counted with multiplicity, and let $c=c(G)\ge 1$ be the multiplicity of the root $r=0$.
+
+\emph{(ii) $\Rightarrow$ (i).} Suppose $\RePart(r_j)\ge 0$ for every $j$. Fix any $x<0$. For every nonzero root $r_j=\alpha_j+i\beta_j$ ($\alpha_j\ge 0$, $(\alpha_j,\beta_j)\neq(0,0)$), we have the strict inequality
+\[
+|r_j - x|^2 = (\alpha_j - x)^2 + \beta_j^2 = x^2 - 2\alpha_j x + \alpha_j^2 + \beta_j^2 \;>\; x^2 = (-x)^2,
+\]
+since $-2\alpha_j x\ge 0$ and $\alpha_j^2+\beta_j^2 > 0$. Setting $\rho(x) := \max_{r_j\neq 0} \frac{-x}{|r_j-x|} < 1$, \eqref{eq:root-sum} gives
+\[
+\frac{-(-x)^k f_G^{(k)}(x)}{(k-1)!}
+= c + \sum_{r_j\neq 0}\left(\frac{-x}{r_j-x}\right)^{\!k}
+\;\ge\; c - (n-c)\,\rho(x)^k \;>\; 0
+\]
+for all $k > \frac{\ln((n-c)/c)}{\ln(1/\rho(x))}$, proving (i).
+
+\emph{(i) $\Rightarrow$ (ii).} Suppose $P(G,z)$ has a root $r_*=\alpha+i\beta$ with $\alpha=\RePart(r_*)<0$. Choose any real number $x_0$ satisfying $x_0 < \frac{\alpha^2+\beta^2}{2\alpha} < 0$. Because $\alpha < 0$, multiplying by $2\alpha$ reverses the inequality: $2\alpha x_0 > \alpha^2 + \beta^2$, which rearranges to
+\[
+|r_* - x_0|^2 = (\alpha - x_0)^2 + \beta^2 = x_0^2 + (\alpha^2+\beta^2 - 2\alpha x_0) \;<\; x_0^2 = (-x_0)^2.
+\]
+Let $R := \min_{1\le j\le n}|r_j - x_0| > 0$. Then $R \le |r_* - x_0| < -x_0$, so the real point $x_0 + R$ is \emph{strictly negative}: $x_0 + R < 0$. Consider the holomorphic function
+\[
+h(w) := -f_G'(x_0 + w) = \sum_{j=1}^{n}\frac{1}{r_j - x_0 - w} = \sum_{k=0}^{\infty} \left(-\frac{f_G^{(k+1)}(x_0)}{k!}\right) w^k.
+\]
+Its Taylor series at $w=0$ has exact radius of convergence $R$ (the distance to the nearest pole $r_j-x_0$). However, since $(-1)^n P(G,x) > 0$ for all $x<0$, the strictly negative real number $x_0+R$ is \emph{not} a root of $P(G,z)$, so $h(w)$ is analytic at $w=+R$. By Pringsheim's theorem (every power series with finite radius of convergence $R$ and eventually nonnegative coefficients has a singularity at $w=+R$), the coefficients $-\frac{f_G^{(k+1)}(x_0)}{k!}$ cannot be nonnegative for all sufficiently large $k$. Hence $f_G^{(k)}(x_0)>0$ for infinitely many $k\ge 2$, contradicting (i).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:scaling}]
+(a) For $\Delta=3$, the planar bipartite graph $\Theta_{8,3}$ ($n=23$, $\Delta=3$) has a chromatic root $r_*\approx -0.001625+0.446124i$ with $\RePart(r_*)<0$ (indeed, it already violates \eqref{eq:dong-conj} at $k=5, x=-1$; more generally, Brown--Hickman \cite{BH99} and Sokal \cite{Sok04} showed that $\Theta_{s,p}$ has chromatic roots in $\{\RePart(z)<0\}$ for all $p\ge 3$ and sufficiently large $s$). Applying Theorem~\ref{thm:pringsheim} to $\Theta_{s,\Delta}$ yields violations at every $x_0 < \min(-C, |r_*|^2/(2\RePart(r_*)))$ for infinitely many $k$.
+
+(b) For every root $r_j$ of $P(G,z)$, $|r_j|\le R(G)$. Whenever $x < -R(G)/\sin(\frac{\pi}{2k})$ ($k\ge 2$), the closed disk $\overline{D}(0,R(G))$ subtends at $x<0$ the half-angle $\arcsin(R(G)/|x|) < \frac{\pi}{2k}$. Hence every root satisfies $|\arg(r_j-x)| \le \arcsin(R(G)/|x|) < \frac{\pi}{2k}$, so $\cos(k\arg(r_j-x)) > 0$ for every $j=1,\dots,n$. Taking real parts in \eqref{eq:root-sum} yields $f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^n |r_j-x|^{-k}\cos(k\arg(r_j-x)) < 0$. By Jordan's inequality $\sin\theta \ge \frac{2}{\pi}\theta$ on $[0,\frac{\pi}{2}]$, we have $\sin(\frac{\pi}{2k}) \ge \frac{1}{k}$, so $x < -R(G)\,k$ suffices for all $k\ge 2$ (with asymptotic threshold $-\frac{2}{\pi}R(G)\,k$ as $k\to\infty$).
+\end{proof}
+
+\section{Complete Machine-Checked Verification in Lean~4.16.0}\label{sec:lean}
+
+We accompany this paper with a self-contained, zero-dependency, zero-\texttt{sorry} Lean~4.16.0 project (\texttt{lean/}, audited via \texttt{lake build} and \texttt{\#print axioms}) certifying:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exact polynomial identities for $\Theta_{s,p}$} (Lemma~\ref{lem:theta-formula}): over any commutative ring $R$, inductive proof of $t\cdot\tilde{b}_s(t) = (t+1)^s - 1$ and $t\cdot\tilde{a}_s(t) = (t+1)^s - (t+1)$.
+\item \emph{Exact cleared-denominator log-derivative numerator identities} (Theorem~\ref{thm:explicit}): formal verification of the exact algebraic recurrence expressing $L_1, L_2, L_3, L_4$ in terms of $q_0,\dots,q_5$, and zero-axiom kernel proofs (\texttt{decide}) of all seven explicit counterexamples in Table~\ref{tab:ce} ($k=2$ on $\Theta_{19,4}$, $\Theta_{16,5}$, $\Theta_{14,6}$, and subcubic $\Theta_{35,3}$; $k=3$ on $\Theta_{8,5}$; $k=4$ on $\Theta_{7,4}$; and $k=5$ at integer $x=-1$ on subcubic $\Theta_{8,3}$).
+\item \emph{Ordered-field Pringsheim geometry and asymptotic profile certificate} (Theorems~\ref{thm:asymp} and \ref{thm:pringsheim}): over any ordered field $R$, formal proof of the disk-halfplane equivalence $(\alpha-x_0)^2+\beta^2 < (-x_0)^2 \iff x_0 < (\alpha^2+\beta^2)/(2\alpha)$ (for $\alpha<0$), the nonnegative-real-part dominance inequality $(-x_0)^2 < (\alpha-x_0)^2+\beta^2$ (for $\alpha\ge 0$, $(\alpha,\beta)\neq(0,0)$, $x_0<0$), and the exact rational certificate proving $g_3''(2)>0$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BH99}
+J.~I.~Brown and C.~A.~Hickman,
+\emph{On chromatic roots of large subdivisions of graphs},
+Discrete Math.\ \textbf{242} (2002), 17--30.
+
+\bibitem{DGGNOT21}
+F.~Dong, J.~Ge, H.~Gong, B.~Ning, Z.~Ouyang, and E.~G.~Tay,
+\emph{Log-concavity of chromatic polynomials},
+J.\ Graph Theory \textbf{96} (2021), 343--359.
+
+\bibitem{Huh12}
+J.~Huh,
+\emph{Milnor numbers of projective hypersurfaces and the chromatic polynomial of graphs},
+J.\ Amer.\ Math.\ Soc.\ \textbf{25} (2012), 907--927.
+
+\bibitem{NY26}
+B.~Ning and Y.~Yang,
+\emph{On derivatives and higher-order derivatives of chromatic polynomials},
+arXiv:2604.13221, April 2026.
+
+\bibitem{Sok04}
+A.~D.~Sokal,
+\emph{Chromatic roots are dense in the whole complex plane},
+Combin.\ Probab.\ Comput.\ \textbf{13} (2004), 221--261.
+
+\bibitem{Sta73}
+R.~P.~Stanley,
+\emph{Acyclic orientations of graphs},
+Discrete Math.\ \textbf{5} (1973), 171--178.
+
+\bibitem{Yan26}
+Y.~Yang,
+\emph{On a conjecture concerning the property of chromatic polynomials with negative variables},
+arXiv:2603.07510, March 2026.
+
+\end{thebibliography}
+
+\end{document}
