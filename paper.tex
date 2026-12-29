@@ -96,7 +96,7 @@ where $|R_{p,k}(c)|=O_{p,k}(e^{-c})$ as $c\to\infty$. In particular, for every i
 \[
 f_{\Theta_{s,p}}^{(k)}\!\left(-\frac{c}{s}\right) \;>\; 0.
 \]
-Specifically, for $k=2$ and $p=3$ (subcubic planar graphs), $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} \approx +0.0558 > 0$, whence $\Theta_{s,3}$ violates log-concavity ($k=2$) at $x=-2/s$ for all sufficiently large $s$.
+Specifically, for $k=2$ and $p=3$ (subcubic planar graphs), $g_3''(2) = \frac{1}{4} - \frac{2e^2}{(e^2-1)^2} + \frac{2e^2}{(e^2+2)^2} \approx +0.0556 > 0$, whence $\Theta_{s,3}$ violates log-concavity ($k=2$) at $x=-2/s$ for all sufficiently large $s$.
 \end{theorem}
 
 \begin{theorem}[Explicit Small Counterexamples for $k=2,3,4,5$]\label{thm:explicit}
@@ -200,9 +200,9 @@ As $s\to\infty$, $W_s(z)$ converges uniformly on compact subsets of a complex ne
 \[
 W_\infty(z) := z + \frac{p}{u_\infty(z)} = z\left(1 + \frac{p}{e^z - 1}\right) = \frac{z(e^z + p - 1)}{e^z - 1}.
 \]
-Taking logarithms, up to the $c$-independent additive constant $(p-1)\ln s$, the functions
+Taking logarithms, up to the $c$-independent additive constant $(p-2)\ln s$, the functions
 \[
-G_{s,p}(z) := \ln Q_{s,p}\!\left(\frac{z}{s}\right) - (p-1)\ln s
+G_{s,p}(z) := \ln Q_{s,p}\!\left(\frac{z}{s}\right) - (p-2)\ln s
 = \ln z + p\ln u_s(z) + \ln W_s(z)
 \]
 are holomorphic on a neighborhood of $(0,\infty)$ and converge uniformly on compact subsets of that neighborhood to
@@ -254,7 +254,7 @@ Evaluating these exact integer expressions for each entry of Table~\ref{tab:ce} 
 \begin{proof}[Proof of Theorem~\ref{thm:pringsheim}]
 Let $r_1,\dots,r_n\in\C$ be the roots of $P(G,z)$ counted with multiplicity, and let $c=c(G)\ge 1$ be the multiplicity of the root $r=0$.
 
-\emph{(ii) $\Rightarrow$ (i).} Suppose $\RePart(r_j)\ge 0$ for every $j$. Fix any $x<0$. For every nonzero root $r_j=\alpha_j+i\beta_j$ ($\alpha_j\ge 0$, $(\alpha_j,\beta_j)\neq(0,0)$), we have the strict inequality
+\emph{(ii) $\Rightarrow$ (i).} Suppose $\RePart(r_j)\ge 0$ for every $j$. Fix any $x<0$. If $n=c$ (empty graph), $f_G^{(k)}(x) = -c(k-1)!/(-x)^k < 0$ for all $k\ge 1$. Otherwise, for every nonzero root $r_j=\alpha_j+i\beta_j$ ($\alpha_j\ge 0$, $(\alpha_j,\beta_j)\neq(0,0)$), we have the strict inequality
 \[
 |r_j - x|^2 = (\alpha_j - x)^2 + \beta_j^2 = x^2 - 2\alpha_j x + \alpha_j^2 + \beta_j^2 \;>\; x^2 = (-x)^2,
 \]
@@ -278,7 +278,7 @@ Its Taylor series at $w=0$ has exact radius of convergence $R$ (the distance to 
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:scaling}]
-(a) For $\Delta=3$, the planar bipartite graph $\Theta_{8,3}$ ($n=23$, $\Delta=3$) has a chromatic root $r_*\approx -0.001625+0.446124i$ with $\RePart(r_*)<0$ (indeed, it already violates \eqref{eq:dong-conj} at $k=5, x=-1$; more generally, Brown--Hickman \cite{BH99} and Sokal \cite{Sok04} showed that $\Theta_{s,p}$ has chromatic roots in $\{\RePart(z)<0\}$ for all $p\ge 3$ and sufficiently large $s$). Applying Theorem~\ref{thm:pringsheim} to $\Theta_{s,\Delta}$ yields violations at every $x_0 < \min(-C, |r_*|^2/(2\RePart(r_*)))$ for infinitely many $k$.
+(a) For every $\Delta\ge 3$, consider the limiting function $W_\infty(z)=\frac{z(e^z+\Delta-1)}{e^z-1}$ from the proof of Theorem~\ref{thm:asymp}, which has a simple zero at $z_* = \ln(\Delta-1)+i\pi$ with $\RePart(z_*)=\ln(\Delta-1)>0$. Since $W_s\to W_\infty$ uniformly on compact subsets of $\C\setminus 2\pi i\Z$, Hurwitz's theorem guarantees that for all sufficiently large even integers $s$, $W_s$ has a root $z_s\to z_*$, whence $P(\Theta_{s,\Delta},x)$ has a chromatic root $r_s=-z_s/s$ with $\RePart(r_s)<0$ (cf.\ also \cite{BH99,Sok04}; explicitly, already at $\Delta=3$ and $s=8$, the $23$-vertex planar bipartite graph $\Theta_{8,3}$ has a root $r_*\approx -0.001625+0.446124i$ and violates \eqref{eq:dong-conj} at $k=5, x=-1$). Applying Theorem~\ref{thm:pringsheim} to $\Theta_{s,\Delta}$ yields violations at every $x_0 < \min(-C, |r_s|^2/(2\RePart(r_s)))$ for infinitely many $k$.
 
 (b) For every root $r_j$ of $P(G,z)$, $|r_j|\le R(G)$. Whenever $x < -R(G)/\sin(\frac{\pi}{2k})$ ($k\ge 2$), the closed disk $\overline{D}(0,R(G))$ subtends at $x<0$ the half-angle $\arcsin(R(G)/|x|) < \frac{\pi}{2k}$. Hence every root satisfies $|\arg(r_j-x)| \le \arcsin(R(G)/|x|) < \frac{\pi}{2k}$, so $\cos(k\arg(r_j-x)) > 0$ for every $j=1,\dots,n$. Taking real parts in \eqref{eq:root-sum} yields $f_G^{(k)}(x) = -(k-1)!\sum_{j=1}^n |r_j-x|^{-k}\cos(k\arg(r_j-x)) < 0$. By Jordan's inequality $\sin\theta \ge \frac{2}{\pi}\theta$ on $[0,\frac{\pi}{2}]$, we have $\sin(\frac{\pi}{2k}) \ge \frac{1}{k}$, so $x < -R(G)\,k$ suffices for all $k\ge 2$ (with asymptotic threshold $-\frac{2}{\pi}R(G)\,k$ as $k\to\infty$).
 \end{proof}
@@ -301,8 +301,8 @@ Discrete Math.\ \textbf{242} (2002), 17--30.
 
 \bibitem{DGGNOT21}
 F.~Dong, J.~Ge, H.~Gong, B.~Ning, Z.~Ouyang, and E.~G.~Tay,
-\emph{Log-concavity of chromatic polynomials},
-J.\ Graph Theory \textbf{96} (2021), 343--359.
+\emph{Proving a conjecture on chromatic polynomials by counting the number of acyclic orientations},
+J.\ Graph Theory \textbf{96} (2021), 343--360.
 
 \bibitem{Huh12}
 J.~Huh,
